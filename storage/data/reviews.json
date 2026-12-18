@@ -1,0 +1,18 @@
+[
+  {
+    "id": "D1",
+    "listing_id": "L104",
+    "revision": 1,
+    "status": "pending",
+    "reviewer_id": null,
+    "feedback": null
+  },
+  {
+    "id": "D2",
+    "listing_id": "L106",
+    "revision": 1,
+    "status": "changes_requested",
+    "reviewer_id": "U8",
+    "feedback": "Please replace the blurred kitchen photo."
+  }
+]

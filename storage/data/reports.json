@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R1",
+    "reporter_id": "U1",
+    "conversation_id": "C2",
+    "listing_id": null,
+    "assigned_to": "U8",
+    "status": "open",
+    "reason": "Payment requested before inspection."
+  },
+  {
+    "id": "R2",
+    "reporter_id": "U1",
+    "conversation_id": null,
+    "listing_id": "L101",
+    "assigned_to": "U8",
+    "status": "open",
+    "reason": "The same flat has another price. Please check."
+  }
+]

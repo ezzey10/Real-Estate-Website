@@ -1,0 +1,44 @@
+[
+  {
+    "id": "C1",
+    "listing_id": "L101",
+    "seeker_id": "U1",
+    "messages": [
+      {
+        "id": "M1",
+        "sender_id": "U1",
+        "sent_at": "2026-12-14T08:00:00+01:00",
+        "body": "Can I see the flat on Saturday?",
+        "read": true
+      },
+      {
+        "id": "M2",
+        "sender_id": "U7",
+        "sent_at": "2026-12-14T10:00:00+01:00",
+        "body": "Yes, is 11 am convenient?",
+        "read": false
+      }
+    ]
+  },
+  {
+    "id": "C2",
+    "listing_id": "L102",
+    "seeker_id": "U1",
+    "messages": [
+      {
+        "id": "M3",
+        "sender_id": "U1",
+        "sent_at": "2026-12-14T08:05:00+01:00",
+        "body": "Can you confirm the inspection fee?",
+        "read": true
+      },
+      {
+        "id": "M4",
+        "sender_id": "U5",
+        "sent_at": "2026-12-14T08:35:00+01:00",
+        "body": "Please send the inspection payment before we meet.",
+        "read": true
+      }
+    ]
+  }
+]

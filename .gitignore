@@ -1,0 +1,8 @@
+config/local.php
+storage/uploads/
+storage/logs/
+public/assets/css/local.css
+tools/*.exe
+.env
+.vscode/
+.DS_Store

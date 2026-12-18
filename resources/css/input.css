@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source "../../views";
+@source "../../app";
+@source "../../routes";
+@custom-variant dark (&:where(.dark, .dark *));

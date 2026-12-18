@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($title) ?> | <?= e($site['name']) ?></title>
+    <meta name="description" content="<?= e($description ?: $title) ?>">
+    <?php if ($layout !== 'public' || $development): ?><meta name="robots" content="noindex"><?php endif ?>
+    <script>try{document.documentElement.classList.toggle('dark',(localStorage.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')}catch{}</script>
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <?php if ($development): ?>
+        <style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>
+        <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <?php endif ?>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <?php if (!empty($site['css'])): ?><link rel="stylesheet" href="<?= e($site['css']) ?>"><?php endif ?>
+    <script defer src="/assets/js/site.js"></script>
+</head>
+<body class="<?= $layout === 'auth' ? 'account-screen' : '' ?>">
+<?php if ($layout !== 'auth') require ROOT.'/views/partials/header.php' ?>
+<?php if ($notice): ?><div class="flash" role="status"><?= icon('check') ?> <?= e($notice) ?></div><?php endif ?>
+<main><?php require ROOT.'/views/layouts/'.$layout.'.php' ?></main>
+<?php if ($layout !== 'auth') require ROOT.'/views/partials/footer.php' ?>
+<?php if ($layout !== 'admin' && $layout !== 'auth' && !empty($site['mobile'])) require ROOT.'/views/partials/mobile-nav.php' ?>
+<?php component('confirm') ?>
+</body>
+</html>

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "V1",
+    "user_id": "U3",
+    "requested_role": "owner",
+    "status": "approved",
+    "evidence_labels": [
+      "Identity",
+      "Ownership evidence"
+    ],
+    "reviewer_id": "U8",
+    "feedback": null
+  },
+  {
+    "id": "V2",
+    "user_id": "U4",
+    "requested_role": "agent",
+    "status": "pending",
+    "evidence_labels": [
+      "Identity",
+      "Authority to advertise"
+    ],
+    "reviewer_id": null,
+    "feedback": null
+  },
+  {
+    "id": "V3",
+    "user_id": "U5",
+    "requested_role": "agent",
+    "status": "approved",
+    "evidence_labels": [
+      "Identity",
+      "Business registration"
+    ],
+    "reviewer_id": "U8",
+    "feedback": null
+  },
+  {
+    "id": "V4",
+    "user_id": "U5",
+    "requested_role": "owner",
+    "status": "approved",
+    "evidence_labels": [
+      "Identity",
+      "Ownership evidence"
+    ],
+    "reviewer_id": "U8",
+    "feedback": null
+  },
+  {
+    "id": "V5",
+    "user_id": "U6",
+    "requested_role": "agent",
+    "status": "approved",
+    "evidence_labels": [
+      "Identity"
+    ],
+    "reviewer_id": "U8",
+    "feedback": null
+  },
+  {
+    "id": "V6",
+    "user_id": "U7",
+    "requested_role": "agent",
+    "status": "approved",
+    "evidence_labels": [
+      "Identity",
+      "Business registration"
+    ],
+    "reviewer_id": "U8",
+    "feedback": null
+  },
+  {
+    "id": "V7",
+    "user_id": "U10",
+    "requested_role": "owner",
+    "status": "changes_requested",
+    "evidence_labels": [
+      "Identity"
+    ],
+    "reviewer_id": "U8",
+    "feedback": "Please provide evidence of ownership."
+  }
+]

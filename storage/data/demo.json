@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-15T12:00:00+01:00",
+  "timezone": "Africa/Lagos",
+  "currency": "NGN",
+  "expiry_days": 30,
+  "profiles": [
+    {
+      "label": "Visitor (signed out)",
+      "user_id": null
+    },
+    {
+      "label": "Seeker with saved homes",
+      "user_id": "U1"
+    },
+    {
+      "label": "New seeker awaiting phone check",
+      "user_id": "U2"
+    },
+    {
+      "label": "Approved owner",
+      "user_id": "U3"
+    },
+    {
+      "label": "Agent applicant with draft",
+      "user_id": "U4"
+    },
+    {
+      "label": "Agent and owner",
+      "user_id": "U5"
+    },
+    {
+      "label": "Suspended agent",
+      "user_id": "U6"
+    },
+    {
+      "label": "Approved agent",
+      "user_id": "U7"
+    },
+    {
+      "label": "Admin reviewer",
+      "user_id": "U8"
+    },
+    {
+      "label": "Company desk",
+      "user_id": "U9"
+    },
+    {
+      "label": "Owner applicant needing changes",
+      "user_id": "U10"
+    }
+  ],
+  "access": "login",
+  "preview_edits": "session"
+}

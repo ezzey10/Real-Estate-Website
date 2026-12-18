@@ -1,0 +1,26 @@
+[
+  {
+    "id": "N1",
+    "user_id": "U1",
+    "kind": "message",
+    "conversation_id": "C1",
+    "read": false,
+    "text": "You have a new reply about the Effurun flat."
+  },
+  {
+    "id": "N2",
+    "user_id": "U3",
+    "kind": "listing_review",
+    "listing_id": "L106",
+    "read": false,
+    "text": "Your bungalow listing needs a clearer photo."
+  },
+  {
+    "id": "N3",
+    "user_id": "U8",
+    "kind": "report",
+    "report_id": "R1",
+    "read": true,
+    "text": "A conversation report is ready for review."
+  }
+]
