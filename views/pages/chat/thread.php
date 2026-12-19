@@ -3,9 +3,9 @@
 <?php if ($thread) component('thread',compact('thread')) ?>
 <?php if (!$user['phone_verified_at'] || !$user['email_verified_at']): ?>
     <p>Verify your phone and email to start a conversation.</p>
-    <a class="link" href="/account">View account</a>
+    <a class="link" href="account">View account</a>
 <?php elseif (Listing::visible($offer)): ?>
-<form method="post" action="/messages/send/<?= e($offer['id']) ?>" class="stack">
+<form method="post" action="messages/send/<?= e($offer['id']) ?>" class="stack">
     <?= csrf() ?>
     <input type="hidden" name="thread" value="<?= e($thread['id'] ?? '') ?>">
     <label>Message <textarea name="message" rows="3" required maxlength="1000"></textarea></label>

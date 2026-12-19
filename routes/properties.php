@@ -1,6 +1,8 @@
 <?php
-$router->add('GET','/',fn()=>page('home','Homes in Warri',['offers'=>Listing::search()],
-    'Browse homes, land and commercial property in Warri and nearby areas.'));
+$router->add('GET','/',function () {
+    page('home','Homes in Warri',['offers'=>Listing::search()],
+    'Browse homes, land and commercial property in Warri and nearby areas.');
+});
 
 $router->add('GET','/properties',function(){
     $filters = array_filter($_GET,'is_string');
@@ -19,7 +21,9 @@ $router->add('GET','/properties/{slug}',function($slug){
 
 $router->add('GET','/saved',function(){
     $ids = savedIds();
-    $offers = array_filter(Listing::search(),fn($o)=>in_array($o['id'],$ids,true));
+    $offers = array_filter(Listing::search(),function ($offer) use ($ids) {
+        return in_array($offer['id'], $ids, true);
+    });
     page('saved','Saved homes',compact('offers'));
 },'member');
 
@@ -33,19 +37,21 @@ $router->add('POST','/saved/{id}',function($id){
     if (!$offer || !Listing::visible($offer)) problem();
     $ids = savedIds();
     $remove = in_array($id,$ids,true);
-    $_SESSION['trial']['saved'] = $remove ? array_diff($ids,[$id]) : [...$ids,$id];
+    $_SESSION['trial']['saved'] = $remove ? array_diff($ids,[$id]) : array_merge($ids, [$id]);
     $back = post('back');
     if (!preg_match('~^/(?:saved|properties(?:/[a-z0-9-]+)?)?(?:\?[^\r\n]*)?$~D',$back)) $back='/saved';
     redirect($back,$remove?'Removed from saved homes.':'Property saved for this session.');
 },'member');
 
-$router->add('GET','/agents',fn()=>page('agents/index','Find an agent'));
+$router->add('GET','/agents',function () { page('agents/index','Find an agent'); });
 $router->add('GET','/agents/{slug}',function($slug){
     foreach (records('users') as $person) {
         $agent = $person['agent_profile'];
         if (!$agent || $agent['slug']!==$slug || !Listing::approved($person['id'],'agent')) continue;
         $joined = date('F Y',strtotime($person['joined_on']));
-        $offers = array_filter(Listing::search(),fn($o)=>$o['advertiser_id']===$person['id'] && $o['advertiser_role']==='agent');
+        $offers = array_filter(Listing::search(),function ($offer) use ($person) {
+            return $offer['advertiser_id'] === $person['id'] && $offer['advertiser_role'] === 'agent';
+        });
         page('agents/show',$agent['public_name'],compact('agent','joined','offers'));
     }
     problem();

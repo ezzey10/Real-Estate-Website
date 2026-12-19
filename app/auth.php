@@ -3,14 +3,14 @@ function currentUser(): ?array
 {
     global $development;
     if (empty($_SESSION['uid'])) return null;
-    $user = query('SELECT id,name,email,phone,status,photo,area,demo_user_id,email_verified_at,phone_verified_at,created_at
+    $user = query('SELECT id,name,email,phone,status,photo,area,user_id,email_verified_at,phone_verified_at,created_at
         FROM users WHERE id=?', [$_SESSION['uid']])->fetch();
-    if (!$user || $user['status'] !== 'active' || ($user['demo_user_id'] && !$development)) {
+    if (!$user || $user['status'] !== 'active' || ($user['user_id'] && !$development)) {
         unset($_SESSION['uid'], $_SESSION['trial']);
         return null;
     }
     $user['roles'] = query('SELECT role FROM user_roles WHERE user_id=?', [$user['id']])->fetchAll(PDO::FETCH_COLUMN);
-    if ($user['demo_user_id']) $user = array_replace($user, $_SESSION['trial']['profile'] ?? []);
+    if ($user['user_id']) $user = array_replace($user, $_SESSION['trial']['profile'] ?? []);
     return $user;
 }
 
@@ -52,7 +52,7 @@ function accountErrors(string $name, string $email, ?string $phone, string $pass
 function validPasswordLength(string $password): bool
 {
     $length = strlen($password);
-    return $length >= 10 && $length <= 72 && !str_contains($password, chr(0));
+    return $length >= 10 && $length <= 72 && strpos($password, chr(0)) === false;
 }
 
 function createAccount(string $name, string $email, ?string $phone, string $password,
@@ -62,7 +62,7 @@ function createAccount(string $name, string $email, ?string $phone, string $pass
     $db->beginTransaction();
     try {
         $date = date('Y-m-d H:i:s');
-        query('INSERT INTO users(name,email,phone,password_hash,status,demo_user_id,area,email_verified_at,phone_verified_at,created_by)
+        query('INSERT INTO users(name,email,phone,password_hash,status,user_id,area,email_verified_at,phone_verified_at,created_by)
             VALUES (?,?,?,?,?,?,?,?,?,?)', [
             $name,$email,$phone,password_hash($password, PASSWORD_DEFAULT),$sample['status'] ?? 'active',
             $sample['id'] ?? null, $sample['location']['area'] ?? '',
@@ -80,7 +80,7 @@ function createAccount(string $name, string $email, ?string $phone, string $pass
     }
 }
 
-function signIn(int $id, string $target): never
+function signIn(int $id, string $target): void
 {
     session_regenerate_id(true);
     $_SESSION = ['uid'=>$id];

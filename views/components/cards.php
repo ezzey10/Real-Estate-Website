@@ -4,7 +4,7 @@
 <div class="cards">
     <?php foreach ($offers as $item): ?>
         <article class="offer" data-offer="<?= e($item['id']) ?>">
-            <a href="/properties/<?= e($item['slug']) ?>">
+            <a href="properties/<?= e($item['slug']) ?>">
                 <?php component('scene',['item'=>$item]) ?>
                 <div class="details">
                     <strong><?= e(Listing::price($item)) ?></strong>

@@ -1,8 +1,8 @@
 <?php
 require ROOT.'/app/profile.php';
 foreach (['GET','POST'] as $verb) {
-    $router->add($verb, '/register', fn() => registration(false));
-    $router->add($verb, '/admin/users/new', fn() => registration(true), 'admin');
+    $router->add($verb, '/register', function () { registration(false); });
+    $router->add($verb, '/admin/users/new', function () { registration(true); }, 'admin');
     $router->add($verb, '/login', 'login');
     if ($development) {
         $router->add($verb, '/forgot-password', 'forgotPassword');
@@ -13,7 +13,7 @@ $router->add('POST','/logout',function () {
     clearTrial();
     $_SESSION = [];
     session_destroy();
-    setcookie(session_name(), '', time()-3600, '/');
+    setcookie(session_name(), '', time()-3600, BASE.'/');
     redirect('/signed-out');
 }, 'member');
 
@@ -22,7 +22,7 @@ $router->add('GET', '/signed-out', function () {
     if ($user) redirect('/dashboard');
     page('auth/signed-out', 'Signed out');
 });
-$router->add('GET','/account',fn() => profile(), 'member');
+$router->add('GET','/account','profile', 'member');
 $router->add('POST','/account','saveProfile','member');
 $router->add('GET','/account/photo','servePhoto','member');
 $router->add('POST','/account/reset',function () {
@@ -30,7 +30,7 @@ $router->add('POST','/account/reset',function () {
     redirect('/account','Sample changes cleared.');
 },'member');
 
-function registration(bool $admin): never
+function registration(bool $admin): void
 {
     global $user, $method;
     if ($user && !$admin) redirect('/account');
@@ -44,7 +44,7 @@ function registration(bool $admin): never
         if (!$errors) {
             try {
                 $id = createAccount($name, $email, $phone, $pass, [$admin ? 'admin' : 'seeker'],
-                    createdBy: $admin ? $user['id'] : null);
+                    [], $admin ? $user['id'] : null);
                 if ($admin) redirect('/admin','Administrator added.');
                 signIn($id, $_SESSION['return'] ?? '/account');
             } catch (PDOException $e) {
@@ -56,20 +56,20 @@ function registration(bool $admin): never
     page($admin ? 'admin/create-admin' : 'auth/register',$admin ? 'Create admin' : 'Create your account',compact('errors','admin'));
 }
 
-function login(): never
+function login(): void
 {
     global $method, $user, $development;
     if ($user) redirect('/dashboard');
     $errors = [];
     if ($method === 'POST') {
         $login = trim(post('login'));
-        $recent = array_filter($_SESSION['failed'] ?? [], fn($time) => $time > time()-60);
+        $recent = array_filter($_SESSION['failed'] ?? [], function ($time) { return $time > time()-60; });
         if (count($recent) >= 6) {
             $errors['login'] = 'Wait a minute before trying again.';
         } else {
-            $row = query('SELECT id,password_hash,status,demo_user_id FROM users WHERE email=? OR phone=?',
+            $row = query('SELECT id,password_hash,status,user_id FROM users WHERE email=? OR phone=?',
                 [strtolower($login), phoneNumber($login)])->fetch();
-            $verified = $row && ($development || !$row['demo_user_id'])
+            $verified = $row && ($development || !$row['user_id'])
                 && password_verify(post('password'), $row['password_hash']);
             if ($verified && $row['status'] === 'active') {
                 $admin = query("SELECT 1 FROM user_roles WHERE user_id=? AND role='admin'",[$row['id']])->fetchColumn();
@@ -86,7 +86,7 @@ function login(): never
 }
 
 // Local walkthrough only. The sample link is tied to this browser session.
-function forgotPassword(): never
+function forgotPassword(): void
 {
     global $user, $method;
     if ($user) redirect('/account');
@@ -113,7 +113,7 @@ function forgotPassword(): never
     page('auth/forgot', 'Forgot password', compact('errors', 'key'));
 }
 
-function resetPassword(): never
+function resetPassword(): void
 {
     global $user, $method;
     if ($user) redirect('/account');

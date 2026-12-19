@@ -7,7 +7,7 @@
     $other = $thread['seeker_id'] === localId() ? $item['advertiser_id'] : $thread['seeker_id'];
     $contact = chatPerson($other);
     $last = end($thread['messages']); ?>
-    <a class="panel chat-row" href="/messages/<?= e($thread['id']) ?>">
+    <a class="panel chat-row" href="messages/<?= e($thread['id']) ?>">
         <?php component('avatar', ['person'=>$contact]) ?>
         <div>
             <strong><?= e($contact['name']) ?></strong>

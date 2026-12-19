@@ -1,12 +1,16 @@
 <section class="wrap narrow">
     <h1>Contact us</h1>
-    <form class="panel stack" method="post" action="/contact">
+    <form class="panel stack" method="post" action="contact">
         <?= csrf() ?>
-        <?php $errors ??= []; ?>
-        <?php component('field',['label'=>'Your name','name'=>'name','errors'=>$errors]) ?>
-        <?php component('field',['label'=>'Email address','name'=>'email','type'=>'email','errors'=>$errors]) ?>
-        <label>Message <textarea name="message" required rows="5"><?= e(post('message')) ?></textarea></label>
-        <?php if (isset($errors['message'])): ?><p class="error"><?= e($errors['message']) ?></p><?php endif ?>
+        <?php component('field',['label'=>'Your name','name'=>'name','errors'=>$errors ?? []]) ?>
+        <?php component('field',['label'=>'Email address','name'=>'email','type'=>'email','errors'=>$errors ?? []]) ?>
+        <label>
+            Message
+            <textarea name="message" required rows="5"><?= e(post('message')) ?></textarea>
+        </label>
+        <?php if (isset($errors['message'])): ?>
+            <p class="error"><?= e($errors['message']) ?></p>
+        <?php endif ?>
         <?php component('button', ['label'=>'Preview message', 'busy'=>'Checking…']) ?>
     </form>
     <p>Preview only. No email will be sent.</p>

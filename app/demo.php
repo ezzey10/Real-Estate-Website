@@ -9,7 +9,9 @@ function records(string $table): array
     if (!isset($original[$table])) {
         $file = ROOT.'/storage/data/'.$table.'.json';
         if (!is_readable($file)) throw new RuntimeException("Cannot read $table");
-        $original[$table] = json_decode(file_get_contents($file),true,512,JSON_THROW_ON_ERROR);
+        $rows = json_decode(file_get_contents($file), true);
+        if (!is_array($rows)) throw new RuntimeException("Invalid data in $table.json");
+        $original[$table] = $rows;
     }
     return $original[$table];
 }
@@ -25,14 +27,16 @@ function record(string $table, string $id): ?array
 function localId(): ?string
 {
     global $user;
-    return $user ? ($user['demo_user_id'] ?? 'local-'.$user['id']) : null;
+    return $user ? ($user['user_id'] ?? 'local-'.$user['id']) : null;
 }
 
 function mine(string $table, string $key = 'user_id'): array
 {
     $id = localId();
     if (!$id) return [];
-    return array_values(array_filter(records($table),fn($row) => $row[$key] === $id));
+    return array_values(array_filter(records($table),function ($row) use ($key, $id) {
+        return $row[$key] === $id;
+    }));
 }
 
 function setTrial(string $table, array $rows): void

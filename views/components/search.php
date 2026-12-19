@@ -3,7 +3,7 @@ $purpose = $filters['purpose'] ?? '';
 $areas = array_unique(array_column(Listing::search(),'neighbourhood'));
 sort($areas);
 ?>
-<form method="get" action="/properties" class="finder panel">
+<form method="get" action="properties" class="finder panel">
     <div class="choices">
         <?php foreach ([''=>'All','rent'=>'Rent','buy'=>'Buy'] as $value=>$text): ?>
             <label><input type="radio" name="purpose" value="<?= $value ?>" <?= $purpose===$value?'checked':'' ?>><span><?= $text ?></span></label>

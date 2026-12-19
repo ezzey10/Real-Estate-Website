@@ -1,7 +1,7 @@
 <h1>My account</h1>
 <?php if ($sample || !empty($_SESSION['trial'])): ?>
     <p>Sample changes last until you reset or sign out.</p>
-    <form method="post" action="/account/reset"><?= csrf() ?><button class="link" data-confirm="Discard sample changes?">Reset demo</button></form>
+    <form method="post" action="account/reset"><?= csrf() ?><button class="link" data-confirm="Discard sample changes?">Reset demo</button></form>
 <?php endif ?>
 <form method="post" enctype="multipart/form-data" class="panel stack">
     <?= csrf() ?>

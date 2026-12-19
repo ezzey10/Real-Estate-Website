@@ -1,5 +1,4 @@
 <?php
-// Propeller owns delivery. Esther can edit the form independently.
 $router->add('POST','/contact',function(){
     $errors = [];
     if (!trim(post('name'))) $errors['name'] = 'Enter your name.';

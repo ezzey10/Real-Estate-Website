@@ -23,7 +23,7 @@ For an action that needs confirmation, use the same button. The admin review for
 ]) ?>
 ```
 
-Use a link for navigation, such as `<a class="btn" href="/properties">Browse homes</a>`. After saving a form, a route can call `redirect('/account', 'Profile saved.');` to display a message.
+Use a link for navigation, such as `<a class="btn" href="properties">Browse homes</a>`. After saving a form, a route can call `redirect('/account', 'Profile saved.');` to display a message.
 
 ## Empty results
 

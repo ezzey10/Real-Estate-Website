@@ -1,7 +1,6 @@
 <?php
 return [
-    'name' => 'Warri Homes',
-    'database' => 'warri_local',
+    'name' => 'Jubba RE',
     'css' => '/assets/css/warri.css',
     'post' => true,
     'menu' => [

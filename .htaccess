@@ -1,0 +1,8 @@
+# XAMPP only. On shared hosting expose just the contents of public/.
+Options -Indexes -MultiViews
+Require local
+RewriteEngine On
+RewriteRule ^assets/([a-zA-Z0-9_/-]+\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?))$ public/assets/$1 [END]
+RewriteRule ^\. - [F]
+RewriteRule ^(?:app|config|database|docs|public|resources|routes|storage|tools|views)(?:/|$) - [F,NC]
+RewriteRule ^ index.php [END]

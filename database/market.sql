@@ -1,7 +1,7 @@
 -- The local preview reads JSON. These tables are the starting point for shared records.
 CREATE TABLE IF NOT EXISTS properties (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    demo_property_id VARCHAR(12) UNIQUE,
+    property_id VARCHAR(12) UNIQUE,
     neighbourhood VARCHAR(90) NOT NULL,
     private_address VARCHAR(255),
     type VARCHAR(40) NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS properties (
 
 CREATE TABLE IF NOT EXISTS listings (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    demo_listing_id VARCHAR(12) UNIQUE,
+    listing_id VARCHAR(12) UNIQUE,
     property_id INT UNSIGNED NOT NULL,
     advertiser_id INT UNSIGNED NOT NULL,
     advertiser_role VARCHAR(20) NOT NULL,

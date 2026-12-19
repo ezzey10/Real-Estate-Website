@@ -1,52 +1,37 @@
-# Run Warri on Kali with XAMPP
+# Open the project in XAMPP
 
-These commands assume XAMPP is in `/opt/lampp`, Apache uses port 80 and runs as `daemon`, and the rewrite module is enabled. If you already use Apache virtual hosts, keep your current default site and add only the Warri section of [warri.conf](../config/warri.conf) to your existing hosts file.
+Copy the project into the folder for your laptop. Rename the folder to `warri` if GitHub added a suffix such as `-main`. You should see `index.php`, `.htaccess` and `public` directly inside `warri`.
 
-## Put Warri beside htdocs
+| Laptop | Project folder |
+|---|---|
+| Windows | `C:\xampp\htdocs\warri` |
+| Linux | `/opt/lampp/htdocs/warri` |
+| macOS | `/Applications/XAMPP/xamppfiles/htdocs/warri` |
 
-Open a terminal in the extracted Warri folder, where you see `README.md`. For a first installation, copy the folder with its hidden files. Skip the copy if the project is already in `/opt/lampp/warri`.
+Start Apache. Open [About](http://localhost/warri/about). If Apache runs on port 8080, use [localhost:8080/warri/about](http://localhost:8080/warri/about).
 
-```sh
-sudo mkdir /opt/lampp/warri
-sudo chown "$USER" /opt/lampp/warri
-cp -a . /opt/lampp/warri/
-```
+For Git work, clone the repository into this folder with your Git app. A downloaded ZIP works for previews. Edit one copy so your browser and editor use the same files.
 
-Use the installed folder for your edits. Give Apache access to the upload directory so profile pictures can be saved.
+## Upgrade an existing database
 
-```sh
-cd /opt/lampp/warri
-sudo install -d -m 700 -o daemon -g daemon storage/uploads
-```
+Start MySQL. In [phpMyAdmin](http://localhost/phpmyadmin/) select `warri_local`, choose **Export**, then **Quick**, **SQL** and **Export**. Keep the downloaded backup outside htdocs. Copy any existing `config/local.php` and `storage/uploads` from your previous installation to the same locations in the new folder.
 
-## Connect Apache
+Open [Setup](http://localhost/warri/setup) and choose **Prepare database**. Existing accounts keep their passwords. Setup renames the columns below if it finds the old names.
 
-The first command copies the prepared settings. The next two add the configuration and local address once. Apache serves only the public folder.
+| Table | Previous column | New column |
+|---|---|---|
+| users | demo_user_id | user_id |
+| properties | demo_property_id | property_id |
+| listings | demo_listing_id | listing_id |
 
-```sh
-sudo install -m 644 config/warri.conf /opt/lampp/etc/extra/warri.conf
-grep -Fqx 'Include etc/extra/warri.conf' /opt/lampp/etc/httpd.conf || echo 'Include etc/extra/warri.conf' | sudo tee -a /opt/lampp/etc/httpd.conf
-grep -qw 'warri.test' /etc/hosts || echo '127.0.0.1 warri.test' | sudo tee -a /etc/hosts
-sudo /opt/lampp/bin/httpd -t
-```
+The numeric primary key is still `users.id`. The separate `users.user_id` stores a sample code like U7. Real accounts leave it empty. Roles still refer to the numeric ID.
 
-When Apache reports `Syntax OK`, start the services.
+## If something goes wrong
 
-```sh
-sudo /opt/lampp/lampp restartapache
-sudo /opt/lampp/lampp startmysql
-```
+If you see an old version warning after replacing the folder, restart Apache. Open [Setup](http://localhost/warri/setup) to see the PHP version Apache uses. This copy allows PHP 7.2 for local testing only. Keep it offline from public traffic and use test accounts.
 
-Open [About](http://warri.test/about). Your other local projects still use localhost.
+- **Unexpected equals sign on line 24.** Check that you extracted the updated folder and restarted Apache. The new version shows the PHP version at [Setup](http://localhost/warri/setup). For an older Windows installation, keep a backup of your existing projects and databases before changing XAMPP. Use PHP 8.2 or newer for a fresh setup.
 
-## Create accounts
-
-If you changed XAMPP's MySQL credentials, copy `config/local.example.php` to `config/local.php` and edit the copy first. Run this command as your own user.
-
-```sh
-/opt/lampp/bin/php tools/setup.php
-```
-
-Enter the first administrator's name, email, Nigerian phone number and password. Choose a separate sample password when prompted. Both passwords are visible as you type. Setup creates the database and adds missing accounts. Running it again keeps existing passwords.
-
-Open [Sign in](http://warri.test/login). Use `demo1@example.invalid` with your sample password for the chat preview. See [other sample accounts](../README.md#choose-a-sample-account).
+- **About gives a 404.** Check the folder name and hidden `.htaccess`. XAMPP needs Apache rewriting and permission to use that file. If Apache displays a folder listing or lets you read `/warri/storage/data/users.json`, stop using the copy until the file is working.
+- **Setup cannot connect.** Wait for MySQL to finish starting. For a custom login, copy [local.example.php](../config/local.example.php) to `config/local.php` and edit that copy.
+- **Photos fail to save.** Create `storage/uploads` and give the Apache user write access to that folder only.

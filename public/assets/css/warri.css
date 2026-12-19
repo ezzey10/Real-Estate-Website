@@ -2,25 +2,25 @@
 .hero{
     margin-top:26px;
     overflow:hidden;
-    border-radius:24px;
-    background:linear-gradient(90deg,#e1eee5 32%,transparent 67%),
-        url("https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&fit=crop&w=1400&q=82") right center/68% auto no-repeat,#e1eee5;
+    border-radius:12px;
+    background:linear-gradient(90deg,#e7e9ec 32%,transparent 67%),
+        url("https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&fit=crop&w=1400&q=82") right center/68% auto no-repeat,#e7e9ec;
 }
-.copy{padding:48px 5% 67px;color:#102f28}
+.copy{padding:48px 5% 67px;color:#040404}
 .eyebrow{display:flex;align-items:center;gap:6px;text-transform:uppercase;font-size:12px;letter-spacing:.11em;font-weight:700;color:var(--brand)}
-.copy .eyebrow{color:#265b4f;margin-top:0}
+.copy .eyebrow{color:#333;margin-top:0}
 .copy .icon{width:16px}
 .copy h1{font-size:clamp(48px,5.4vw,76px);line-height:1;letter-spacing:-.06em}
-.copy em{font-family:Georgia,serif;color:#156048;font-weight:500}
-.copy p{font-size:17px;color:#435c53}
+.copy em{font-style:normal;color:var(--accent)}
+.copy p{font-size:17px;color:#333}
 .copy p.eyebrow{font-size:12px}
 .finder{display:flex;gap:26px;align-items:center;padding:20px 24px;position:relative}
-.hero+.finder{margin:-42px 3% 0;box-shadow:0 12px 30px #0a302214}
+.hero+.finder{margin:-42px 3% 0;box-shadow:0 12px 30px #04040414}
 .choices{display:flex;padding:4px;border-radius:12px;background:var(--bg)}
 .choices label{position:relative}
 .choices input{opacity:0;position:absolute;inset:0;cursor:pointer}
 .choices span{padding:11px 17px;border-radius:9px;cursor:pointer}
-.choices input:checked+span{background:var(--brand);color:var(--paper)}
+.choices input:checked+span{background:var(--accent);color:white}
 .choices input:focus-visible+span{outline:2px solid var(--focus)}
 .controls{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr)) auto;gap:20px;flex:1}
 .controls label{gap:3px;border-left:1px solid var(--line);padding-left:18px}
@@ -35,17 +35,17 @@
 .heading h2{font-size:clamp(23px,2vw,30px)}
 .heading a.line{color:var(--brand);font-size:15px;font-weight:650}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.offer{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;position:relative}
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
 .offer:hover{box-shadow:var(--shadow)}
 .offer>a:first-child{display:block}
 .scene{position:relative;background:var(--tint);aspect-ratio:1.58;overflow:hidden}
 .scene img{position:absolute;width:100%;height:100%;object-fit:cover}
-.scene small{position:absolute;bottom:10px;left:12px;padding:3px 8px;background:#102f28df;color:white;border-radius:6px;font-size:12px}
+.scene small{position:absolute;bottom:10px;left:12px;padding:3px 8px;background:#040404df;color:white;border-radius:6px;font-size:12px}
 .chat-row{display:flex;gap:14px;align-items:flex-start;overflow-wrap:anywhere}
 .chat-row .avatar{flex:none;width:40px;height:40px}
 .chat-row p{margin:4px 0 0;white-space:pre-wrap}
 .scene span,.offer .round{position:absolute;top:13px;background:var(--paper)}
-.scene span{left:13px;line-height:1;border-radius:24px;font-size:12px;font-weight:650;padding:8px 12px}
+.scene span{left:13px;background:var(--accent);color:white;border-radius:2px;font:12px ui-monospace,monospace;text-transform:uppercase;padding:8px 12px}
 .offer .round{right:12px;height:34px;width:34px;border:0}
 .round[aria-pressed=true] .icon{fill:#c9554a;color:#c9554a}
 .conversation{list-style:none;gap:18px;margin-bottom:20px}
@@ -59,7 +59,7 @@
     background:var(--tint);
     overflow-wrap:anywhere;
 }
-.message-right .bubble{background:var(--brand);color:var(--paper);border-radius:18px 18px 4px 18px}
+.message-right .bubble{background:var(--accent);color:white;border-radius:18px 18px 4px 18px}
 .bubble strong{font-size:13px}
 .bubble p{color:inherit;white-space:pre-wrap;margin:2px 0 4px}
 .bubble time{display:block;font-size:12px;text-align:right;opacity:.85}
@@ -102,7 +102,7 @@
  .cards,.work .cards{grid-template-columns:1fr}
  .conversation{padding:12px}
  .message{max-width:94%;gap:6px}
- .hero{margin-top:12px;background-image:linear-gradient(155deg,#e1eee5 35%,transparent 75%),url("https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&fit=crop&w=800&q=80");background-size:cover; background-position:center}
+ .hero{margin-top:12px;background-image:linear-gradient(155deg,#e7e9ec 35%,transparent 75%),url("https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&fit=crop&w=800&q=80");background-size:cover; background-position:center}
  .copy{padding:24px 5% 112px}.copy h1{font-size:38px}
  .hero+.finder{margin:-16px 0 0}
  .heading{margin-top:26px}
@@ -113,9 +113,9 @@
 
 @layer components {
 .account-screen {
-    background:linear-gradient(#0a2b27a8,#0a2b27bc),
+    background:linear-gradient(#040404a8,#040404bc),
         url("https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&fit=crop&w=1800&q=78") center/cover,
-        #17463b;
+        #040404;
 }
 .account-screen main {display:grid;place-items:center;padding:32px 16px}
 .account-form {
@@ -124,7 +124,7 @@
     padding:clamp(22px,5vw,36px);
     background:var(--paper);
     border-radius:26px;
-    box-shadow:0 18px 64px #031c1940;
+    box-shadow:0 18px 64px #04040440;
 }
 .account-tools {display:flex;align-items:center;gap:8px;margin-bottom:22px}
 .account-mark {
@@ -142,7 +142,7 @@
 .account-form .stack {margin:22px 0;gap:14px}
 .account-form input {padding:13px 15px;border-radius:12px}
 .account-form input:focus {outline:2px solid var(--brand);outline-offset:1px}
-.account-form .btn {width:100%;min-height:50px;margin-top:6px;font-size:16px;border-radius:14px}
+.account-form .btn {width:100%;min-height:50px;margin-top:6px;font-size:16px}
 .account-policies {display:flex;gap:18px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .account-policies a:hover {text-decoration:underline}
 .signed-out > .icon {color:var(--brand);width:32px;height:32px;margin-bottom:10px}

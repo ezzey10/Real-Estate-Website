@@ -2,7 +2,7 @@
 <?php component('listing-preview',compact('offer')) ?>
 <h2>Private review</h2>
 <p><?= count($offer['photo_labels']) ?> sample photos · <?= e(implode(', ',$offer['photo_labels'])) ?></p>
-<form method="post" action="/admin/listings/<?= e($offer['id']) ?>/decision" class="stack">
+<form method="post" action="admin/listings/<?= e($offer['id']) ?>/decision" class="stack">
     <?= csrf() ?>
     <input type="hidden" name="revision" value="<?= e($offer['revision']) ?>">
     <label>Feedback for the advertiser <textarea name="feedback"></textarea></label>

@@ -1,16 +1,18 @@
-# Warri Homes
+# Jubba RE
 
-Use this folder for every team assignment. The listings and people are fictional.
+## Open the site
 
-## Get your working copy
+Use XAMPP with PHP 8.2 or newer for a new installation.
 
-Clone the shared repository when you have its address. If you received the Git bundle, open a terminal in its folder and run `git clone warri-handoff-v1.bundle warri`. Open the new `warri` folder. The ZIP works for a preview, but leaves out Git history.
+**Team members** should clone the [shared project](https://github.com/ezzey10/Real-Estate-Website) into `htdocs/warri` with their Git app. If you have a ZIP for testing, extract it into `htdocs` and keep the hidden `.htaccess` file. Check that you have one `warri` folder, with `index.php` immediately inside it.
 
-## Open it in XAMPP
+Start Apache and open [localhost/warri](http://localhost/warri/).
 
-Use PHP 8.1 or newer. Follow the [Kali Linux setup](docs/XAMPP.md) or [Windows setup](docs/WINDOWS.md). Apache serves the `public` folder at `http://warri.test`. Open `/about` to see the shared header and footer.
+On Windows, check that `C:\xampp\htdocs\warri\index.php` exists. If the address opens another project, check the Apache port in the XAMPP Control Panel. The [setup page](http://localhost/warri/setup) shows the PHP version used by the browser.
 
-For sign-in, start MySQL and run the database command in your setup guide once. It creates `warri_local`, asks for your local administrator details and lets you choose a separate password for all ten sample accounts. Passwords are visible while you type in the terminal.
+**Toritse** can open [About](http://localhost/warri/about) and edit [about.php](views/pages/about.php). **Esther** can open [Contact](http://localhost/warri/contact) and edit [contact.php](views/pages/contact.php). Save and refresh. The header and footer appear automatically. Public pages work without MySQL.
+
+Edit the copy inside `htdocs`. When adding a link, write `<a href="properties">Browse homes</a>`. The shared layout supplies the folder name.
 
 ## Find your first page
 
@@ -22,7 +24,13 @@ For sign-in, start MySQL and run the database command in your setup guide once. 
 | Esther | /contact | [Contact](views/pages/contact.php) |
 | Ezzey | /messages | [Chat routes](routes/chat.php) |
 
-See [team assignments](docs/TEAM.md) for responsibilities and [shared controls](views/components/README.md) for examples.
+See [team assignments](docs/TEAM.md) for responsibilities, [design guide](docs/DESIGN.md) for colours and [shared controls](views/components/README.md) for examples.
+
+## Set up accounts
+
+Start MySQL in XAMPP and open [localhost/warri/setup](http://localhost/warri/setup). Choose **Prepare database**. On a new laptop, enter the first admin details and a separate password for the fictional accounts. Choose **Finish setup**.
+
+Already have a database? [Back it up first](docs/XAMPP.md#upgrade-an-existing-database). Setup updates the old column names and keeps your passwords.
 
 ## Choose a sample account
 
@@ -40,7 +48,7 @@ Use the normal login form with the sample password from setup. Sign out between 
 
 ## Preview password recovery
 
-Open `http://warri.test/login` and choose **Forgot password?**. Enter a sample email, open the link in the same browser and try a sample password twice. The link expires after 15 minutes or one successful use. The preview sends no email and changes no account passwords.
+Open [Sign in](http://localhost/warri/login) and choose **Forgot password?**. Enter a sample email, open the link in the same browser and try a sample password twice. The link expires after 15 minutes or one successful use. The preview sends no email and changes no account passwords.
 
 ## What gets saved
 
@@ -54,4 +62,6 @@ Sample properties use real Nigerian photographs from Unsplash. The photos load o
 
 Save a PHP file and refresh. Tailwind Play CDN picks up new classes while you are online. The starting stylesheet and Lucide icons are stored in the project.
 
-Before deployment, build the final CSS from resources/css/input.css, replace preview data with real records, remove demo accounts and use a private database login.
+## More help
+
+See [XAMPP folders and common problems](docs/XAMPP.md) or [cPanel instructions](docs/HOSTING.md).

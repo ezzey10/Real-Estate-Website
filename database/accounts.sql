@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     status VARCHAR(20) NOT NULL DEFAULT 'active',
     photo VARCHAR(70),
     area VARCHAR(80) NOT NULL DEFAULT '',
-    demo_user_id VARCHAR(12) UNIQUE,
+    user_id VARCHAR(12) UNIQUE, -- Links sample accounts to users.json. Real accounts leave this empty.
     email_verified_at DATETIME NULL,
     phone_verified_at DATETIME NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,

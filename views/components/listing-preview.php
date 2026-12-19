@@ -19,7 +19,7 @@
         <hr>
         <p><?= e(ucfirst($offer['advertiser_role'])) ?> · <?= e(Listing::advertiser($offer)) ?></p>
         <?php if (isset($messageUrl)): ?>
-            <a class="btn inline-message" href="<?= e($messageUrl) ?>"><?= icon('message-circle') ?> Message advertiser</a>
+            <a class="btn inline-message" href="<?= url($messageUrl) ?>"><?= icon('message-circle') ?> Message advertiser</a>
         <?php endif ?>
     </section>
 </div>

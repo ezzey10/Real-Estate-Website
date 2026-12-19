@@ -4,15 +4,22 @@ Start with the [setup instructions and first page links](../README.md). Find you
 
 ## Start your branch
 
-Open a terminal in the installed project folder. Run `git switch -c toritse/about` once, using your own name and task. Edit your page and refresh the browser. For example, Toritse can save the first change like this.
+In your Git app, start on `main`, pull the latest changes and create a branch for your task. Toritse could use `toritse/about`. Work in the folder that XAMPP opens.
+
+Save your changes, refresh the page and check the files listed in your Git app. Select only the files for your task. Commit with a short description, then publish your branch. On GitHub open a pull request into `main`. Include the page address, what you tested and anything that still needs connecting. Send the link to your reviewer.
+
+If you prefer the terminal, here is the same example for Toritse.
 
 ```sh
+git switch main
+git pull --ff-only
+git switch -c toritse/about
+# Edit views/pages/about.php and check the page before continuing.
 git status
 git add views/pages/about.php
 git commit -m "Add the About page"
+git push -u origin HEAD
 ```
-
-Use your own file path and describe your change. When the team repository is connected, run `git push -u origin HEAD` and send your branch name to your reviewer. A local bundle can only be read. If you started from the bundle, connect it with `git remote set-url origin TEAM_URL` first, replacing `TEAM_URL` with the shared repository address.
 
 ## Toritse
 
@@ -44,7 +51,7 @@ Make page-specific changes in your own files. Ask Ezzey to fix shared navigation
 
 ## Page list
 
-Each file opens the page body. Ezzey handles the shared layout, navigation, footer and [error page](../views/pages/error.php). For an address with `{id}`, use a real ID such as `/admin/listings/L104`. For `{slug}`, open a listing or agent from the site and use its address.
+Add each address to `http://localhost/warri`. For example, `/about` opens [About](http://localhost/warri/about). Each file opens the page body. Ezzey handles the shared layout, navigation, footer and [error page](../views/pages/error.php). For an address with `{id}`, use a real ID such as `/admin/listings/L104`. For `{slug}`, open a listing or agent from the site and use its address.
 
 | Owner | Browser address | Page file |
 |---|---|---|
@@ -64,6 +71,7 @@ Each file opens the page body. Ezzey handles the shared layout, navigation, foot
 | Ezzey | /account · /dashboard · /admin/users/new | [account/index.php](../views/pages/account/index.php) · [dashboard.php](../views/pages/dashboard.php) · [admin/create-admin.php](../views/pages/admin/create-admin.php) |
 | Ezzey | /messages · /messages/{id} | [chat/index.php](../views/pages/chat/index.php) · [chat/thread.php](../views/pages/chat/thread.php) |
 | Ezzey | /signed-out | [auth/signed-out.php](../views/pages/auth/signed-out.php) |
+| Ezzey | /setup | [setup.php](../views/pages/setup.php) |
 
 Ghost and Propeller can compare `/dashboard/listings/L104/preview` as U7 with `/admin/listings/L104` as U8. Both use the same preview. Keep the review controls on the admin page.
 

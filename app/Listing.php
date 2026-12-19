@@ -59,10 +59,9 @@ final class Listing
     public static function advertiser(array $offer): string
     {
         $person = record('users',$offer['advertiser_id']);
-        return match($offer['advertiser_role']) {
-            'company' => 'Warri Homes',
-            'agent' => $person['agent_profile']['public_name'] ?? 'Agent',
-            default => $person['display_name'] ?? 'Owner'
-        };
+        global $site;
+        if ($offer['advertiser_role'] === 'company') return $site['name'];
+        if ($offer['advertiser_role'] === 'agent') return $person['agent_profile']['public_name'] ?? 'Agent';
+        return $person['display_name'] ?? 'Owner';
     }
 }
