@@ -1,8 +1,43 @@
-config/local.php
-storage/uploads/
-storage/logs/
-public/assets/css/local.css
-tools/*.exe
+# Local settings and credentials
+/config/local.php
+/config/local.php.*
 .env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Private uploads and files created while the site runs
+/storage/uploads/
+/storage/logs/
+/storage/cache/
+/storage/sessions/
+*.log
+error_log
+
+# Database exports and backups. Keep the shared SQL files in database/.
+/backups/
+/*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.bak
+
+# Local tools, styles and handoff packages
+/tools/*.exe
+/public/assets/css/local.css
+node_modules/
+*.zip
+*.bundle
+
+# Editor and operating system files
 .vscode/
+.idea/
+*.swp
+*~
 .DS_Store
+Thumbs.db
+desktop.ini
+
+/docs
