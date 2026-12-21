@@ -29,18 +29,25 @@ $router->add('GET','/saved',function(){
 
 function savedIds(): array
 {
-    return $_SESSION['trial']['saved'] ?? array_column(mine('favourites'),'listing_id');
+    return array_column(mine('favourites'),'listing_id');
 }
 
 $router->add('POST','/saved/{id}',function($id){
     $offer = record('listings',$id);
     if (!$offer || !Listing::visible($offer)) problem();
-    $ids = savedIds();
-    $remove = in_array($id,$ids,true);
-    $_SESSION['trial']['saved'] = $remove ? array_diff($ids,[$id]) : array_merge($ids, [$id]);
+    $rows = records('favourites');
+    $remove = false;
+    foreach ($rows as $key => $row) {
+        if ($row['user_id'] === localId() && $row['listing_id'] === $id) {
+            unset($rows[$key]);
+            $remove = true;
+        }
+    }
+    if (!$remove) $rows[] = ['user_id'=>localId(), 'listing_id'=>$id];
+    saveRecords(['favourites'=>array_values($rows)]);
     $back = post('back');
     if (!preg_match('~^/(?:saved|properties(?:/[a-z0-9-]+)?)?(?:\?[^\r\n]*)?$~D',$back)) $back='/saved';
-    redirect($back,$remove?'Removed from saved homes.':'Property saved for this session.');
+    redirect($back,$remove?'Removed from saved homes.':'Property saved.');
 },'member');
 
 $router->add('GET','/agents',function () { page('agents/index','Find an agent'); });
@@ -83,8 +90,8 @@ $router->add('GET','/dashboard/listings/{id}/edit',function($id){
 $router->add('POST','/dashboard/listings/{id}/edit',function($id){
     $offer = ownOffer($id);
     if (!in_array($offer['status'],['draft','changes_requested'],true)) problem(403);
-    if (trim(post('title')) !== '') changeRecord('listings',$id,['title'=>trim(post('title'))]);
-    redirect('/dashboard/listings','Draft updated for this session.');
+    if (trim(post('title')) !== '') saveRecords(['listings'=>updatedRows('listings',$id,['title'=>trim(post('title'))])]);
+    redirect('/dashboard/listings','Draft updated.');
 },'member');
 
 $router->add('POST','/dashboard/listings/new',function(){
@@ -100,6 +107,6 @@ $router->add('POST','/dashboard/listings/new',function(){
         'bedrooms'=>null,'agency_naira'=>null,'agreement_naira'=>null,
         'refundable_deposit_naira'=>null,'inspection_naira'=>null,'inspection_credited'=>false,
     ];
-    setTrial('listings',$items);
-    redirect('/dashboard/listings','Draft saved for this session.');
+    saveRecords(['listings'=>$items]);
+    redirect('/dashboard/listings','Draft saved.');
 },'member');

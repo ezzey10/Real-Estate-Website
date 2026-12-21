@@ -11,7 +11,7 @@
     <div class="sidebar-account">
         <a href="account" <?= $path === '/account' ? 'aria-current="page"' : '' ?>>
             <?php component('avatar', ['person'=>$user]) ?>
-            <span><strong><?= e($user['name']) ?></strong>View profile</span>
+            <span><strong><?= e($user['display_name']) ?></strong>View profile</span>
         </a>
         <form method="post" action="logout">
             <?= csrf() ?>

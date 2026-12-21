@@ -1,6 +1,6 @@
 # Open your own page first
 
-Start with the [setup instructions and first page links](../README.md). Find your files in the [page list](#page-list). Ghost can use `demo7@example.invalid` for the agent dashboard, Propeller can use `demo8@example.invalid` for reviews and Ezzey can use `demo1@example.invalid` for messages. Use the sample password you chose during setup.
+Start with the [instructions for running Jubba](../README.md). Find your files in the [page list](#page-list). Ghost can use `user7@example.invalid` for the agent dashboard, Propeller can use `admin@mail.com` for reviews and Ezzey can use `user1@example.invalid` for messages. Use the demo password in the README.
 
 ## Start your branch
 
@@ -33,15 +33,15 @@ You own `views/pages/contact.php`, `safety.php`, `privacy.php` and `terms.php`. 
 
 Start with [properties.php](../routes/properties.php), [Listing.php](../app/Listing.php) and [the search form](../views/components/search.php). The homepage, filters, cards, property details, saved homes, agents and advertiser dashboard have examples. In Effurun the same flat has two offers. At ₦825,000 only L101 should remain. At ₦900,000 both should appear.
 
-Complete property entry, 3–15 photo uploads, fee rules, draft submission, renewal and closing listings. Connect your pages to the database tables in [market.sql](../database/market.sql). The sample JSON is read only. Keep listing ID, advertiser ID and property ID separate. Propeller uses the [same listing preview](../views/components/listing-preview.php).
+Complete property entry, 3–15 photo uploads, fee rules, draft submission, renewal and closing listings. Use [records and saveRecords](JSON-LESSON.md) for local changes. Keep listing ID, advertiser ID and property ID separate. Propeller uses the [same listing preview](../views/components/listing-preview.php).
 
 ## Propeller
 
-Start with [admin.php](../routes/admin.php) and the files in [admin](../views/pages/admin). Use L104 for a pending listing and V2 for an agent application. The review buttons change the local preview until sign-out or Reset demo. Build the full approval process, private evidence, company posts, user management, alerts, support form delivery, reporting and statistics. Reviewers open a reported chat through its assigned case. The sample R1 has C2. R2 is a property report and cannot open C1.
+Start with [admin.php](../routes/admin.php) and the files in [admin](../views/pages/admin). Use L104 for a pending listing and V2 for an agent application. Review decisions stay saved on this laptop. Build the full approval process, private evidence, company posts, user management, alerts, support form delivery, reporting and statistics. Reviewers open a reported chat through its assigned case. The sample R1 has C2. R2 is a property report and cannot open C1.
 
 ## Ezzey
 
-Own the shared code, account checks, password recovery and real chat. Replace the session preview in [chat.php](../routes/chat.php) with stored conversations. Keep one thread per seeker and offer. Add blocking, reporting and unread counts. Connect message alerts with Propeller.
+Own the shared code, account checks, password recovery and real chat. Test [chat.php](../routes/chat.php) in two browsers on the same laptop. Keep one thread per seeker and offer. Add blocking, reporting and unread counts. Connect message alerts with Propeller.
 
 ## When a shared piece needs work
 
@@ -71,11 +71,14 @@ Add each address to `http://localhost/jubba`. For example, `/about` opens [About
 | Ezzey | /account · /dashboard · /admin/users/new | [account/index.php](../views/pages/account/index.php) · [dashboard.php](../views/pages/dashboard.php) · [admin/create-admin.php](../views/pages/admin/create-admin.php) |
 | Ezzey | /messages · /messages/{id} | [chat/index.php](../views/pages/chat/index.php) · [chat/thread.php](../views/pages/chat/thread.php) |
 | Ezzey | /signed-out | [auth/signed-out.php](../views/pages/auth/signed-out.php) |
-| Ezzey | /setup | [setup.php](../views/pages/setup.php) |
 
 Ghost and Propeller can compare `/dashboard/listings/L104/preview` as U7 with `/admin/listings/L104` as U8. Both use the same preview. Keep the review controls on the admin page.
 
 For chat, pass the offer ID to `/messages/new/{listing}`. L101 goes to U7 and L102 goes to U5 even though both advertise P31. Ezzey handles the conversation and Propeller handles the notification. See the [sample data guide](JSON-GUIDE.md).
+
+## Shared design
+
+Use the [Jubba design guide](DESIGN.md) for every page.
 
 ## Sample photos
 

@@ -10,7 +10,6 @@ foreach (['GET','POST'] as $verb) {
     }
 }
 $router->add('POST','/logout',function () {
-    clearTrial();
     $_SESSION = [];
     session_destroy();
     setcookie(session_name(), '', time()-3600, BASE.'/');
@@ -25,11 +24,6 @@ $router->add('GET', '/signed-out', function () {
 $router->add('GET','/account','profile', 'member');
 $router->add('POST','/account','saveProfile','member');
 $router->add('GET','/account/photo','servePhoto','member');
-$router->add('POST','/account/reset',function () {
-    clearTrial();
-    redirect('/account','Sample changes cleared.');
-},'member');
-
 function registration(bool $admin): void
 {
     global $user, $method;
@@ -43,13 +37,12 @@ function registration(bool $admin): void
         $errors = accountErrors($name,$email,$phone,$pass);
         if (!$errors) {
             try {
-                $id = createAccount($name, $email, $phone, $pass, [$admin ? 'admin' : 'seeker'],
-                    [], $admin ? $user['id'] : null);
+                $id = User::create($name, $email, $phone, $pass, $admin ? 'admin' : 'seeker',
+                    $admin ? $user['id'] : null);
                 if ($admin) redirect('/admin','Administrator added.');
                 signIn($id, $_SESSION['return'] ?? '/account');
-            } catch (PDOException $e) {
-                if ($e->getCode() !== '23000') throw $e;
-                $errors['email'] = 'An account already uses this email or phone number.';
+            } catch (DomainException $error) {
+                $errors['email'] = $error->getMessage();
             }
         }
     }
@@ -58,7 +51,7 @@ function registration(bool $admin): void
 
 function login(): void
 {
-    global $method, $user, $development;
+    global $method, $user;
     if ($user) redirect('/dashboard');
     $errors = [];
     if ($method === 'POST') {
@@ -67,12 +60,10 @@ function login(): void
         if (count($recent) >= 6) {
             $errors['login'] = 'Wait a minute before trying again.';
         } else {
-            $row = query('SELECT id,password_hash,status,user_id FROM users WHERE email=? OR phone=?',
-                [strtolower($login), phoneNumber($login)])->fetch();
-            $verified = $row && ($development || !$row['user_id'])
-                && password_verify(post('password'), $row['password_hash']);
+            $row = User::byLogin($login);
+            $verified = isset($row['password_hash']) && password_verify(post('password'), $row['password_hash']);
             if ($verified && $row['status'] === 'active') {
-                $admin = query("SELECT 1 FROM user_roles WHERE user_id=? AND role='admin'",[$row['id']])->fetchColumn();
+                $admin = in_array('admin', $row['roles'], true);
                 signIn($row['id'], $_SESSION['return'] ?? ($admin ? '/admin' : '/dashboard'));
             }
             $recent[] = time();

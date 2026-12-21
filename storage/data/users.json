@@ -1,6 +1,7 @@
 [
   {
     "id": "U1",
+    "password_hash": "$2y$10$2EczsoOYtffRJNTPE/bSJuOcAnovdZ4M1VIZjgPj35ofFEA5eRiku",
     "first_name": "Ese",
     "last_name": "Okoro",
     "display_name": "Ese Okoro",
@@ -11,7 +12,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo1@example.invalid",
+      "email": "user1@example.invalid",
       "phone_masked": "+234 ••• ••• 0001",
       "email_verified": true,
       "phone_verified": true
@@ -46,6 +47,7 @@
   },
   {
     "id": "U2",
+    "password_hash": "$2y$10$Dt/v0PKCqSRXJIGTWqIylOicq9qpNpSYF31ev1Ze5iYIc.HVO.wr2",
     "first_name": "Tega",
     "last_name": "Ovie",
     "display_name": "Tega Ovie",
@@ -56,7 +58,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo2@example.invalid",
+      "email": "user2@example.invalid",
       "phone_masked": "+234 ••• ••• 0002",
       "email_verified": true,
       "phone_verified": false
@@ -81,6 +83,7 @@
   },
   {
     "id": "U3",
+    "password_hash": "$2y$10$e./s3oSmbZgHaMHdtTpziujfC4TSbJRKSE0X4JLezrKAEvSkknY9S",
     "first_name": "Boma",
     "last_name": "Ebi",
     "display_name": "Boma Ebi",
@@ -92,7 +95,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo3@example.invalid",
+      "email": "user3@example.invalid",
       "phone_masked": "+234 ••• ••• 0003",
       "email_verified": true,
       "phone_verified": true
@@ -117,6 +120,7 @@
   },
   {
     "id": "U4",
+    "password_hash": "$2y$10$Q4Hi0jkcdhAPs9pzDV.zouK5mu6/nNPW54Miz18Hhb1FFViFZn9ea",
     "first_name": "Okiemute",
     "last_name": "Ojo",
     "display_name": "Okiemute Ojo",
@@ -127,7 +131,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo4@example.invalid",
+      "email": "user4@example.invalid",
       "phone_masked": "+234 ••• ••• 0004",
       "email_verified": true,
       "phone_verified": true
@@ -152,6 +156,7 @@
   },
   {
     "id": "U5",
+    "password_hash": "$2y$10$22/U9Dlb4qlRKDjae6X8y.ycjQRo20jVHlquamkCS5BS1HGr2Xig.",
     "first_name": "Amaka",
     "last_name": "Okafor",
     "display_name": "Amaka Okafor",
@@ -164,7 +169,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo5@example.invalid",
+      "email": "user5@example.invalid",
       "phone_masked": "+234 ••• ••• 0005",
       "email_verified": true,
       "phone_verified": true
@@ -198,6 +203,7 @@
   },
   {
     "id": "U6",
+    "password_hash": "$2y$10$lUVUBRsvAb4dLrhAFzffT.dwm0Juza6MfQrQld1../m4tOAqjBOiO",
     "first_name": "Oghene",
     "last_name": "Ibe",
     "display_name": "Oghene Ibe",
@@ -209,7 +215,7 @@
     ],
     "status": "suspended",
     "contact": {
-      "email": "demo6@example.invalid",
+      "email": "user6@example.invalid",
       "phone_masked": "+234 ••• ••• 0006",
       "email_verified": true,
       "phone_verified": true
@@ -241,6 +247,7 @@
   },
   {
     "id": "U7",
+    "password_hash": "$2y$10$3uqelXQWUfNl1xZvss/ksusOPGdgMOpxKpSFrpKGykDI.bdIzRgkm",
     "first_name": "Kevwe",
     "last_name": "Efe",
     "display_name": "Kevwe Efe",
@@ -252,7 +259,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo7@example.invalid",
+      "email": "user7@example.invalid",
       "phone_masked": "+234 ••• ••• 0007",
       "email_verified": true,
       "phone_verified": true
@@ -285,6 +292,7 @@
   },
   {
     "id": "U8",
+    "password_hash": "$2y$10$Gs1VqJDZkMN7vehvYNCQeO0vWy.p9Z3rEMf2f75M6sx.dgRGmh2ze",
     "first_name": "Dafe",
     "last_name": "Ono",
     "display_name": "Dafe Ono",
@@ -295,7 +303,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo8@example.invalid",
+      "email": "admin@mail.com",
       "phone_masked": "+234 ••• ••• 0008",
       "email_verified": true,
       "phone_verified": true
@@ -320,9 +328,10 @@
   },
   {
     "id": "U9",
-    "first_name": "Demo",
+    "password_hash": "$2y$10$Fi1ywbF0ffbPWWgfQWpE9uNONaPgJIpkHYU5pWRKISBoCL1nK2m6q",
+    "first_name": "User",
     "last_name": "Listings Desk",
-    "display_name": "Demo Listings Desk",
+    "display_name": "User Listings Desk",
     "initials": "DL",
     "avatar_url": null,
     "roles": [
@@ -330,7 +339,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo9@example.invalid",
+      "email": "user9@example.invalid",
       "phone_masked": "+234 ••• ••• 0009",
       "email_verified": true,
       "phone_verified": true
@@ -355,6 +364,7 @@
   },
   {
     "id": "U10",
+    "password_hash": "$2y$10$9h0HOotWRLuypxwERM/zaeVxtqdNRIFdrI0pjfmpyKDbwDRqE97Fa",
     "first_name": "Ada",
     "last_name": "Emeka",
     "display_name": "Ada Emeka",
@@ -365,7 +375,7 @@
     ],
     "status": "active",
     "contact": {
-      "email": "demo10@example.invalid",
+      "email": "user10@example.invalid",
       "phone_masked": "+234 ••• ••• 0010",
       "email_verified": true,
       "phone_verified": true

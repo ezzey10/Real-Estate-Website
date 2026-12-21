@@ -1,4 +1,4 @@
-<h1>Welcome, <?= e($user['name']) ?></h1>
+<h1>Welcome, <?= e($user['display_name']) ?></h1>
 <section class="panel">
     <h3>My account</h3>
     <p><?= e(implode(' · ', $user['roles'])) ?></p>

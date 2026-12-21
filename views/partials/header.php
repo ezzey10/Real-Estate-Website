@@ -11,6 +11,10 @@
             </div></details>
             <?php else: ?><a href="<?= url($item) ?>"><?= e($label) ?></a><?php endif ?>
         <?php endforeach ?>
+        <?php if (!empty($site['post'])): ?>
+            <a href="<?= hasRole('admin') ? 'admin/company/new' : 'dashboard/listings/new' ?>"><?= hasRole('admin') ? 'Company posts' : 'Post property' ?></a>
+        <?php endif ?>
+        <?php if (!$user): ?><a class="mobile-login" href="login">Sign in</a><?php endif ?>
         <?php if ($user && !empty($site['mobile'])): ?><a href="saved">Saved</a><a href="messages">Messages</a><?php endif ?>
         <?php if (hasRole('admin')): ?><a href="admin">Admin</a><?php endif ?>
     </nav>
@@ -18,8 +22,8 @@
         <button class="round" id="theme" aria-label="Switch colour theme"><?= icon('moon') ?><?= icon('sun') ?></button>
         <?php if ($user): ?>
             <a href="account" aria-label="My account"><?php component('avatar',['person'=>$user]) ?></a>
-        <?php else: ?><a href="login">Sign in</a><?php endif ?>
-        <?php if (!empty($site['post'])): ?><a class="btn post" href="<?= hasRole('admin') ? 'admin/company/new' : 'dashboard/listings/new' ?>"><?= icon('plus') ?> <?= hasRole('admin') ? 'Company posts' : 'Post property' ?></a><?php endif ?>
+        <?php else: ?><a class="login" href="login">Sign in</a><?php endif ?>
+        <a class="btn contact" href="contact">Contact <?= icon('arrow-up-right') ?></a>
         <button class="round" id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><?= icon('menu') ?></button>
     </div>
 </div>

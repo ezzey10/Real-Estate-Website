@@ -1,4 +1,4 @@
-# XAMPP only. On shared hosting expose just the contents of public/.
+# Local XAMPP development only.
 Options -Indexes -MultiViews
 Require local
 RewriteEngine On

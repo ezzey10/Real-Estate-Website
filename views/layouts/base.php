@@ -15,6 +15,7 @@
     <?php endif ?>
     <link rel="stylesheet" href="assets/css/site.css">
     <?php if (!empty($site['css'])): ?><link rel="stylesheet" href="<?= url($site['css']) ?>"><?php endif ?>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400&amp;display=swap">
     <script defer src="assets/js/site.js"></script>
 </head>
 <body class="<?= $layout === 'auth' ? 'account-screen' : '' ?>">

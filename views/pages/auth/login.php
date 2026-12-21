@@ -10,6 +10,3 @@
     <?php component('button', ['label'=>'Sign in', 'busy'=>'Signing in…']) ?>
 </form>
 <p>New to <?= e($site['name']) ?>? <a class="link" href="register">Create an account</a></p>
-<?php if ($development): ?>
-    <p>First time on this laptop? <a class="link" href="setup">Set up accounts</a></p>
-<?php endif ?>

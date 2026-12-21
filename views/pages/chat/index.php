@@ -10,7 +10,7 @@
     <a class="panel chat-row" href="messages/<?= e($thread['id']) ?>">
         <?php component('avatar', ['person'=>$contact]) ?>
         <div>
-            <strong><?= e($contact['name']) ?></strong>
+            <strong><?= e($contact['display_name']) ?></strong>
             <h3><?= e($item['title']) ?> · <?= e(Listing::price($item)) ?></h3>
             <p><?= e($last['body']) ?></p>
         </div>

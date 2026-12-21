@@ -12,7 +12,7 @@ $photo = $photos[$item['type']] ?? '1716978497661-48bfa34130c0';
 <div class="scene">
     <?php if (!empty($item['property_id'])): ?>
         <img src="https://images.unsplash.com/photo-<?= $photo ?>?auto=format&amp;fit=crop&amp;w=<?= !empty($large) ? 1200 : 640 ?>&amp;q=80"
-             alt="" loading="lazy" referrerpolicy="no-referrer">
+             alt="Sample photo for <?= e($item['title']) ?>" loading="lazy" referrerpolicy="no-referrer">
         <small>Sample photo</small>
     <?php else: ?>
         <small>Awaiting photos</small>

@@ -6,7 +6,7 @@
         $seeker = $senderId === $thread['seeker_id'];
         $reviewing = !empty($review);
         $right = $reviewing ? !$seeker : $senderId === $viewer;
-        $label = $sender['name'];
+        $label = $sender['display_name'];
         if ($reviewing) {
             $label .= $seeker ? ' · Seeker' : ' · Advertiser';
         } elseif ($right) {

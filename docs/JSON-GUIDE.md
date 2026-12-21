@@ -2,11 +2,11 @@
 
 [Back to the team guide](TEAM.md) · [Open the data folder](../storage/data)
 
-All names, prices and records are fictional. Start with **Ese (U1)** on the saved page, **Kevwe (U7)** on the agent page and **Dafe (U8)** in admin. The JSON files are in storage/data. Sign in with a sample account after local setup.
+All names, prices and records are fictional. Start with **Ese (U1)** on the saved page, **Kevwe (U7)** on the agent page and **Dafe (U8)** in admin. The JSON files are in storage/data. You can sign in immediately.
 
 ## Which account should I use?
 
-Use the normal sign-in form with the sample email and the local password created during setup. For example, Kevwe uses `demo7@example.invalid`. Sign out to change accounts. Register with full name, email, phone and password. A new registration starts as a seeker. Complete the profile afterwards. Upload, change or remove a profile photo under My account. Initials appear when the picture is missing. The labels in [demo.json](../storage/data/demo.json) correspond to [users.json](../storage/data/users.json). A visitor has no user ID. Use the same ID on every page. Never use the person’s position in the file as their ID.
+Use the normal sign-in form with the sample email and the [demo password](../README.md). For example, Kevwe uses `user7@example.invalid`. Sign out to change accounts. Register with full name, email, phone and password. A new registration starts as a seeker. Complete the profile afterwards. Upload, change or remove a profile photo under My account. Initials appear when the picture is missing. The labels in [demo.json](../storage/data/demo.json) correspond to [users.json](../storage/data/users.json). A visitor has no user ID. Use the same ID on every page. Never use the person’s position in the file as their ID.
 
 | Who | What to show |
 |---|---|
@@ -35,7 +35,7 @@ Use the same person to build three different views. For example, Kevwe signs in 
 
 **Build the public page from a short list of permitted fields.** Keep the full user file on the PHP side. Leave email, phone, private preferences, saved items, application feedback and messages out of public responses. Use initials if there is no picture. Try a photo on U7, then reset the example to see KE again. A missing reply time means “No response data yet”.
 
-The sample phone values are display labels. The emails use a fictional domain. There are no passwords, real contact details, ID numbers or document files. Never send verification codes or emails to the sample records.
+The sample phone values are display labels. The emails use a fictional domain. The sample accounts contain password hashes. Keep real contact details, ID numbers and documents out of Git. Never send verification codes or emails to the sample records.
 
 ## Where to find each piece
 
@@ -61,8 +61,8 @@ The sample phone values are display labels. The emails use a fictional domain. T
 ## Keep examples predictable
 
 - Store prices as whole naira. Zero means no charge. A missing amount marked `null` means unknown when the fee applies. Use `sale_naira` for sales and `rent_naira` with a period for rentals. [See the fee calculation](../app/Listing.php).
-- Keep trial changes in the current PHP session. Clear them on sign-out or Reset demo. Never change the original files when someone tries out a form. Reuse these field names when reading from MySQL so the team can keep their page layouts.
-- Display a clear setup error if a file cannot be read. An empty list is a successful result with nothing to show. That is when the shared empty state belongs on the page.
+- Use [records and saveRecords](JSON-LESSON.md). A saved list in storage/local/site.json takes priority over the matching example in storage/data. Signing out keeps your edits.
+- Display a clear error if a file cannot be read. An empty list is a successful result with nothing to show. That is when the shared empty state belongs on the page.
 
 ## Listing statuses
 

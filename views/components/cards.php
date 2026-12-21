@@ -7,12 +7,14 @@
             <a href="properties/<?= e($item['slug']) ?>">
                 <?php component('scene',['item'=>$item]) ?>
                 <div class="details">
-                    <strong><?= e(Listing::price($item)) ?></strong>
                     <h3><?= e($item['title']) ?></h3>
-                    <small><?= icon('map-pin') ?> <?= e($item['neighbourhood']) ?>, Delta</small>
-                    <?php if ($item['purpose']==='rent'): ?>
-                        <p><?= e(naira(Listing::moveIn($item))) ?> move-in</p>
-                    <?php else: ?><p>Offered by <?= e($item['advertiser_role']) ?></p><?php endif ?>
+                    <small><?= e($item['neighbourhood']) ?>, Delta State</small>
+                    <strong><?= e(Listing::price($item)) ?></strong>
+                    <p class="facts">
+                        <?= !empty($item['bedrooms']) ? e($item['bedrooms']).' bedrooms · ' : '' ?>
+                        <?= $item['purpose']==='rent' ? e(naira(Listing::moveIn($item))).' move-in' : 'Listed by '.e($item['advertiser_role']) ?>
+                    </p>
+                    <span class="btn">Request details <?= icon('arrow-up-right') ?></span>
                 </div>
             </a>
             <?php component('save',['id'=>$item['id'],'user'=>$user]) ?>

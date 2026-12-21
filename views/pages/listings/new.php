@@ -3,6 +3,6 @@
     <?= csrf() ?>
     <?php component('field',['label'=>'Listing title','name'=>'title']) ?>
     <label>Area <input name="area" required maxlength="80"></label>
-    <?php component('button', ['label'=>'Save draft for this session']) ?>
+    <?php component('button', ['label'=>'Save draft']) ?>
 </form>
 <p>You can save a draft while waiting for approval. <a href="account/verification" class="link">Check advertiser status</a></p>

@@ -11,7 +11,7 @@
         <?php if (isset($errors['message'])): ?>
             <p class="error"><?= e($errors['message']) ?></p>
         <?php endif ?>
-        <?php component('button', ['label'=>'Preview message', 'busy'=>'Checking…']) ?>
+        <?php component('button', ['label'=>'Save message', 'busy'=>'Checking…']) ?>
     </form>
-    <p>Preview only. No email will be sent.</p>
+    <p>Saved on this computer only. No email will be sent.</p>
 </section>

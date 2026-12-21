@@ -10,12 +10,12 @@ $router->pages([
 ],'admin');
 
 $router->add('GET','/admin/users',function(){
-    $people = query('SELECT name,status FROM users ORDER BY id DESC LIMIT 50')->fetchAll();
+    $people = array_slice(array_reverse(records('users')),0,50);
     page('admin/users','People',compact('people'),'Account management.');
 },'admin');
 
 $router->add('GET','/admin/activity',function(){
-    $visits = query('SELECT report_key,reviewer_id,viewed_at FROM report_access ORDER BY id DESC LIMIT 50')->fetchAll();
+    $visits = array_slice(array_reverse(records('report_access')),0,50);
     page('admin/activity','Evidence access',compact('visits'),'Recent views of reported conversations.');
 },'admin');
 
@@ -33,16 +33,17 @@ $router->add('POST','/admin/listings/{id}/decision',function($id){
     if (!$approve && !$feedback) redirect('/admin/listings/'.$id,'Tell the advertiser what to change.');
     if ($approve && !Listing::approved($offer['advertiser_id'],$offer['advertiser_role'])) problem(403);
     $status = $approve ? 'published' : 'changes_requested';
-    changeRecord('listings',$id,[
+    $changes['listings'] = updatedRows('listings',$id,[
         'status'=>$status,'published_at'=>$approve?date('c',demoTime()):null,
         'expires_at'=>$approve?date('c',demoTime()+30*86400):null,
     ]);
     foreach (records('reviews') as $review) {
         if ($review['listing_id']===$id && $review['revision']===$offer['revision']) {
-            changeRecord('reviews',$review['id'],['status'=>$status,'feedback'=>$feedback,'reviewer_id'=>localId()]);
+            $changes['reviews'] = updatedRows('reviews',$review['id'],['status'=>$status,'feedback'=>$feedback,'reviewer_id'=>localId()]);
         }
     }
-    redirect('/admin/listings','Review saved for this session.');
+    saveRecords($changes);
+    redirect('/admin/listings','Review saved.');
 },'admin');
 
 $router->add('GET','/admin/reports/{id}',function($id){
@@ -51,7 +52,9 @@ $router->add('GET','/admin/reports/{id}',function($id){
     $thread = null;
     if ($report['conversation_id'] && !$report['listing_id']) {
         $thread = record('conversations',$report['conversation_id']);
-        query('INSERT INTO report_access(report_key,reviewer_id) VALUES (?,?)',[$id,$_SESSION['uid']]);
+        $visits = records('report_access');
+        $visits[] = ['report_key'=>$id, 'reviewer_id'=>localId(), 'viewed_at'=>date('c')];
+        saveRecords(['report_access'=>$visits]);
     }
     page('admin/report','Report details',compact('report','thread'));
 },'admin');

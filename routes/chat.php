@@ -6,7 +6,7 @@ function chatPerson(string $id): array
     global $user;
     if ($id === localId()) return $user;
     $person = record('users', $id);
-    return ['name' => $person['display_name'] ?? 'Member'];
+    return ['display_name' => $person['display_name'] ?? 'Member'];
 }
 
 function myThreads(): array
@@ -37,12 +37,11 @@ $router->add('GET','/messages/{id}',function($id){
     problem();
 },'member');
 
-// Session-only messages for layout work. Both people will share a database thread later.
 $router->add('POST','/messages/send/{listing}',function($listing){
     global $user;
     $offer = record('listings',$listing);
     if (!$offer || !Listing::visible($offer)) problem();
-    if (!$user['email_verified_at'] || !$user['phone_verified_at']) problem(403);
+    if (!$user['contact']['email_verified'] || !$user['contact']['phone_verified']) problem(403);
     $threads = records('conversations');
     $body = trim(post('message'));
     if ($body==='' || strlen($body)>2000) redirect('/messages','Choose a shorter, non-empty message.');
@@ -64,6 +63,6 @@ $router->add('POST','/messages/send/{listing}',function($listing){
     }
     $threads[$key]['messages'][] = ['id'=>bin2hex(random_bytes(5)),'sender_id'=>localId(),
         'sent_at'=>date('c'),'body'=>$body,'read'=>false];
-    setTrial('conversations',$threads);
+    saveRecords(['conversations'=>$threads]);
     redirect('/messages/'.$id);
 },'member');

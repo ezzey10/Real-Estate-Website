@@ -41,7 +41,7 @@ Use this after a successful search with zero results. Leave out both href and la
 
 ```php
 <?php component('avatar', ['person'=>$user]) ?>
-<?php component('avatar', ['person'=>['name'=>'Ese Okoro']]) ?>
+<?php component('avatar', ['person'=>['display_name'=>'Ese Okoro']]) ?>
 <?php component('badge', ['status'=>'changes_requested']) ?>
 <?= icon('heart') ?>
 ```
