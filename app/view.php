@@ -4,7 +4,7 @@ function e($value): string
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// The layout sets the base folder for links, including /warri/ on XAMPP.
+// The layout sets the base folder for links, including /jubba/ on XAMPP.
 function url(string $path): string
 {
     return e(ltrim($path, '/')) ?: './';

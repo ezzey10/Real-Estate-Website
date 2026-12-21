@@ -1,6 +1,6 @@
 @layer components {
 :root{--bg:#f3f4f6;--fg:#000;--muted:#555;--paper:#fff;--line:#c9c9c9;--brand:#1446A0;--accent:#1446A0;--tint:#e7e9ec;--focus:var(--accent);--danger:#ab361e;--shadow:0 8px 24px #00000010}
-.dark{color-scheme:dark;--bg:#040404;--fg:#fff;--paper:#17191b;--muted:#c9c9c9;--line:#414549;--brand:#fff;--tint:#272d31;--focus:#fff;--danger:#ffa397;--shadow:none}
+.dark{color-scheme:dark;--bg:#000;--fg:#fff;--paper:#0c0e12;--muted:#bec4ce;--line:#292e36;--brand:#fff;--tint:#171b22;--focus:#fff;--danger:#ffa397;--shadow:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
 main{flex:1}

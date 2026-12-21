@@ -6,13 +6,13 @@ Use a private staging site for now. Listings and chat still use preview data loc
 
 Use PHP 8.1 or newer with PDO MySQL and fileinfo. In cPanel File Manager turn on **Show Hidden Files**. Back up existing files before replacing anything.
 
-The cPanel ZIP already contains both folders. Extract it in an empty staging folder outside the web directory. Move the files into place after checking for existing files.
+Use the current Git copy. Back up the hosting account before moving files.
 
-For a main domain using `public_html`, create a folder called `warri` beside `public_html`. The two folders should look like this.
+For a main domain using `public_html`, create a folder called `jubba` beside `public_html`. The two folders should look like this.
 
 ```text
 Home
-├── warri/
+├── jubba/
 │   ├── app/
 │   ├── config/
 │   ├── routes/
@@ -26,7 +26,7 @@ Home
 
 Copy the contents of the project's **public** folder into `public_html`. The top-level index.php and .htaccess are only for XAMPP. Leave local sample files, Git history and database exports off the web server.
 
-For a domain that lets you choose the document root, you can keep the project together outside `public_html` and point the domain to `warri/public`.
+For a domain that lets you choose the document root, you can keep the project together outside `public_html` and point the domain to `jubba/public`.
 
 ## Database
 
@@ -48,7 +48,7 @@ Enable HTTPS. Register your own account on the private site. In phpMyAdmin open 
 INSERT INTO user_roles (user_id, role) VALUES (42, 'admin');
 ```
 
-Sign out and back in. Open `/admin`. Check that `/setup` returns 404, `/about` refreshes and the server can save photos to `warri/storage/uploads`.
+Sign out and back in. Open `/admin`. Check that `/setup` returns 404, `/about` refreshes and the server can save photos to `jubba/storage/uploads`.
 
 ## Updates
 

@@ -101,7 +101,9 @@ A real-estate website that uses a bright editorial ground, left-anchored typogra
 
 ## Colors
 
-Use `{colors.ground}` as the primary page surface and `{colors.ink}` for primary text. Use royal blue for primary actions, active filters, listing labels and links. Use white text on blue. The word Warri in the hero uses royal blue text without an underline or highlight. Use `{colors.night}` for process and contact bands, `{colors.paper}` for elevated content and copy on dark surfaces, and `{colors.line}` for hairline separation.
+Use `{colors.ground}` as the primary page surface and `{colors.ink}` for primary text. Use royal blue for primary actions, active filters, listing labels and links. Use white text on blue. In light mode, Warri appears in royal blue without an underline or highlight. Use `{colors.night}` for process and contact bands, `{colors.paper}` for elevated content and copy on dark surfaces, and `{colors.line}` for hairline separation.
+
+In dark mode, use black for the page, `#0C0E12` for panels and `#171B22` for inset controls. Fade the hero photo into the panel behind the text on both desktop and mobile. Set Warri in `#86AFFF` for contrast and keep action buttons royal blue.
 
 ## Typography
 

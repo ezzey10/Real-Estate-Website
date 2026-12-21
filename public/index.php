@@ -3,7 +3,7 @@ if (!defined('BASE')) define('BASE', '');
 // In cPanel the private project folder sits beside public_html.
 $project = dirname(__DIR__);
 if (basename(__DIR__) === 'public_html') {
-    $project .= '/warri';
+    $project .= '/jubba';
     if (!is_file($project.'/config/local.php')) {
         http_response_code(503);
         exit('Site configuration is incomplete.');

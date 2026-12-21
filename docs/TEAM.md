@@ -51,7 +51,7 @@ Make page-specific changes in your own files. Ask Ezzey to fix shared navigation
 
 ## Page list
 
-Add each address to `http://localhost/warri`. For example, `/about` opens [About](http://localhost/warri/about). Each file opens the page body. Ezzey handles the shared layout, navigation, footer and [error page](../views/pages/error.php). For an address with `{id}`, use a real ID such as `/admin/listings/L104`. For `{slug}`, open a listing or agent from the site and use its address.
+Add each address to `http://localhost/jubba`. For example, `/about` opens [About](http://localhost/jubba/about). Each file opens the page body. Ezzey handles the shared layout, navigation, footer and [error page](../views/pages/error.php). For an address with `{id}`, use a real ID such as `/admin/listings/L104`. For `{slug}`, open a listing or agent from the site and use its address.
 
 | Owner | Browser address | Page file |
 |---|---|---|

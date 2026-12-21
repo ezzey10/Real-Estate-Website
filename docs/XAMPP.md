@@ -1,22 +1,30 @@
 # Open the project in XAMPP
 
-Copy the project into the folder for your laptop. Rename the folder to `warri` if GitHub added a suffix such as `-main`. You should see `index.php`, `.htaccess` and `public` directly inside `warri`.
+Copy the project into the folder for your laptop. Rename the folder to `jubba` if GitHub added a suffix such as `-main`. You should see `index.php`, `.htaccess` and `public` directly inside `jubba`.
 
 | Laptop | Project folder |
 |---|---|
-| Windows | `C:\xampp\htdocs\warri` |
-| Linux | `/opt/lampp/htdocs/warri` |
-| macOS | `/Applications/XAMPP/xamppfiles/htdocs/warri` |
+| Windows | `C:\xampp\htdocs\jubba` |
+| Linux | `/opt/lampp/htdocs/jubba` |
+| macOS | `/Applications/XAMPP/xamppfiles/htdocs/jubba` |
 
-Start Apache. Open [About](http://localhost/warri/about). If Apache runs on port 8080, use [localhost:8080/warri/about](http://localhost:8080/warri/about).
+Start Apache. Open [About](http://localhost/jubba/about). If Apache runs on port 8080, use [localhost:8080/jubba/about](http://localhost:8080/jubba/about).
 
 For Git work, clone the repository into this folder with your Git app. A downloaded ZIP works for previews. Edit one copy so your browser and editor use the same files.
 
+## Run from any folder with PHP
+
+If you already have PHP installed, open a terminal in the project folder and run `php -S localhost:8000 -t public router.php`. Open [localhost:8000](http://localhost:8000/) or [Setup](http://localhost:8000/setup). Start MySQL for accounts. Apache can stay off.
+
 ## Upgrade an existing database
 
-Start MySQL. In [phpMyAdmin](http://localhost/phpmyadmin/) select `warri_local`, choose **Export**, then **Quick**, **SQL** and **Export**. Keep the downloaded backup outside htdocs. Copy any existing `config/local.php` and `storage/uploads` from your previous installation to the same locations in the new folder.
+Start MySQL and open [phpMyAdmin](http://localhost/phpmyadmin/). Select your existing database and use **Export** to save a SQL backup outside htdocs.
 
-Open [Setup](http://localhost/warri/setup) and choose **Prepare database**. Existing accounts keep their passwords. Setup renames the columns below if it finds the old names.
+If you used `warri_local` before, select it and open **Operations**. Under **Copy database to**, enter `jubba_local`, choose **Structure and data**, enable **CREATE DATABASE before copying** and click **Go**. If `jubba_local` already exists, check its contents before copying anything. Keep the original database until you have checked your accounts.
+
+If you have a private `config/local.php`, set its database name to `jubba_local`. Keep your existing `storage/uploads` folder when moving the project.
+
+Open [Setup](http://localhost/jubba/setup) and choose **Prepare database**. Existing accounts keep their passwords. Setup renames the columns below if it finds the old names.
 
 | Table | Previous column | New column |
 |---|---|---|
@@ -28,10 +36,10 @@ The numeric primary key is still `users.id`. The separate `users.user_id` stores
 
 ## If something goes wrong
 
-If you see an old version warning after replacing the folder, restart Apache. Open [Setup](http://localhost/warri/setup) to see the PHP version Apache uses. This copy allows PHP 7.2 for local testing only. Keep it offline from public traffic and use test accounts.
+If you see an old version warning after replacing the folder, restart Apache. Open [Setup](http://localhost/jubba/setup) to see the PHP version Apache uses. This copy allows PHP 7.2 for local testing only. Keep it offline from public traffic and use test accounts.
 
-- **Unexpected equals sign on line 24.** Check that you extracted the updated folder and restarted Apache. The new version shows the PHP version at [Setup](http://localhost/warri/setup). For an older Windows installation, keep a backup of your existing projects and databases before changing XAMPP. Use PHP 8.2 or newer for a fresh setup.
+- **Unexpected equals sign on line 24.** Check that you extracted the updated folder and restarted Apache. The new version shows the PHP version at [Setup](http://localhost/jubba/setup). For an older Windows installation, keep a backup of your existing projects and databases before changing XAMPP. Use PHP 8.2 or newer for a fresh setup.
 
-- **About gives a 404.** Check the folder name and hidden `.htaccess`. XAMPP needs Apache rewriting and permission to use that file. If Apache displays a folder listing or lets you read `/warri/storage/data/users.json`, stop using the copy until the file is working.
+- **About gives a 404.** Check the folder name and hidden `.htaccess`. XAMPP needs Apache rewriting and permission to use that file. If Apache displays a folder listing or lets you read `/jubba/storage/data/users.json`, stop using the copy until the file is working.
 - **Setup cannot connect.** Wait for MySQL to finish starting. For a custom login, copy [local.example.php](../config/local.example.php) to `config/local.php` and edit that copy.
 - **Photos fail to save.** Create `storage/uploads` and give the Apache user write access to that folder only.
