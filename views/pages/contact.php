@@ -1,5 +1,6 @@
 <section class="wrap narrow">
     <h1>Contact us</h1>
+    <p>Have a question about a home, land or shop? Send us a message.</p>
     <form class="panel stack" method="post" action="contact">
         <?= csrf() ?>
         <?php component('field',['label'=>'Your name','name'=>'name','errors'=>$errors ?? []]) ?>
@@ -14,4 +15,5 @@
         <?php component('button', ['label'=>'Save message', 'busy'=>'Checking…']) ?>
     </form>
     <p>Saved on this computer only. No email will be sent.</p>
+    <p>Planning a visit? Read our <a href="safety">safety tips</a>.</p>
 </section>
