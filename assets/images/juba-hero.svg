@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title" preserveAspectRatio="xMidYMid slice">
+  <title id="title">Stylized homes around a green courtyard</title>
+  <defs>
+    <linearGradient id="courtyard-sky" x2="0" y2="1">
+      <stop stop-color="#e4e8e7"/>
+      <stop offset="1" stop-color="#f5f5f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="760" fill="url(#courtyard-sky)"/>
+  <circle cx="1214" cy="156" r="72" fill="#fafaf8" opacity=".72"/>
+  <path d="M0 530c260-38 470-26 668 5 273 43 514 28 772-23v248H0z" fill="#dedfdd"/>
+  <path d="M726 575V304l302-126 290 126v271z" fill="#fafaf8"/>
+  <path d="m694 310 334-151 322 151-25 22-297-139-308 139z" fill="#9a6647"/>
+  <path d="M780 355h174v220H780zM989 355h174v220H989zM1198 355h74v220h-74z" fill="#dedfdd"/>
+  <path d="M795 370h144v188H795zM1004 370h144v188h-144zM1210 370h50v188h-50z" fill="#4d6070"/>
+  <path d="M865 370v188M1074 370v188" stroke="#ebeceb" stroke-width="12"/>
+  <path d="M1318 575V416h108v159z" fill="#fafaf8"/>
+  <path d="m1302 421 70-55 70 55z" fill="#090a0b"/>
+  <path d="M1335 447h31v56h-31zM1374 447h31v56h-31z" fill="#4d6070"/>
+  <path d="M680 575h760M0 625h1440" stroke="#090a0b" stroke-width="4"/>
+  <path d="M0 640h1440v120H0z" fill="#9a6647" opacity=".88"/>
+  <path d="M0 660h1440M0 696h1440M0 732h1440" stroke="#dedfdd" stroke-width="3"/>
+  <path d="M110 575c18-94 52-148 100-166-25 52-31 108-24 166M145 575c-8-57-4-101 15-132M584 575c12-79 41-123 84-136-23 40-30 88-24 136" fill="none" stroke="#4d6070" stroke-width="12"/>
+  <path d="M535 575c14-60 36-94 68-103-14 31-19 65-16 103M550 575c-4-35 0-64 13-88" fill="none" stroke="#9a6647" stroke-width="8"/>
+</svg>

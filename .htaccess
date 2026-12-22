@@ -1,0 +1,7 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:includes|pages)(?:/|$) - [F,END,NC]
+    RewriteRule ^property/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ index.php?p=property&slug=$1 [B,END,NC]
+</IfModule>
