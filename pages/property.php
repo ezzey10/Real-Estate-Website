@@ -268,22 +268,37 @@ if (!$property) {
                     <?php endforeach ?>
                 </dl>
 
-                <button
-                    class="pill-button save-button detail-save-button"
-                    type="button"
-                    data-save-button
-                    data-save-label="Save home"
-                    data-save-label-saved="Saved home"
-                    data-saved-property="<?= is_string($savePayloadJson) ? ghostEscape($savePayloadJson) : '' ?>"
-                    aria-pressed="false"
-                    aria-label="Save <?= ghostEscape($title) ?>"
-                    <?= $reference === '' || !is_string($savePayloadJson) ? 'disabled' : '' ?>
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11S3.2 13.9 3.2 8.7a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"></path>
-                    </svg>
-                    <span>Save home</span>
-                </button>
+                <div class="detail-action-row">
+                    <button
+                        class="pill-button save-button detail-save-button"
+                        type="button"
+                        data-save-button
+                        data-save-label="Save home"
+                        data-save-label-saved="Saved home"
+                        data-saved-property="<?= is_string($savePayloadJson) ? ghostEscape($savePayloadJson) : '' ?>"
+                        aria-pressed="false"
+                        aria-label="Save <?= ghostEscape($title) ?>"
+                        <?= $reference === '' || !is_string($savePayloadJson) ? 'disabled' : '' ?>
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11S3.2 13.9 3.2 8.7a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"></path>
+                        </svg>
+                        <span>Save home</span>
+                    </button>
+                    <button
+                        class="pill-button message-advertiser-button"
+                        type="button"
+                        disabled
+                        aria-label="Message advertiser; coming in a future update"
+                        title="Advertiser messaging will be available in a future update."
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1-4.2A7.5 7.5 0 1 1 20 11.5Z"></path>
+                            <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"></path>
+                        </svg>
+                        <span>Message advertiser</span>
+                    </button>
+                </div>
                 <p class="save-help detail-save-feedback" data-save-feedback aria-live="polite"></p>
                 <p class="integration-note">
                     Saved homes are stored on this browser. Account syncing and

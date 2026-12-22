@@ -130,6 +130,24 @@ if (!$viewAvailable) {
         </details>
     </nav>
 
+    <nav
+        class="site-breadcrumb wrap<?php echo $p === 'home' ? ' site-breadcrumb-hero' : ''; ?>"
+        aria-label="Breadcrumb"
+    >
+        <ol>
+            <li><a href="index.php?p=home">Home</a></li>
+            <?php if ($p !== 'home'): ?>
+                <li>
+                    <a
+                        class="breadcrumb-previous"
+                        href="<?= $p === 'property' ? 'index.php?p=listings' : 'index.php?p=home' ?>"
+                    >Back</a>
+                </li>
+                <li aria-current="page"><?= htmlspecialchars($page['title'], ENT_QUOTES, 'UTF-8') ?></li>
+            <?php endif ?>
+        </ol>
+    </nav>
+
     <main>
         <?php if ($viewAvailable): ?>
             <?php include $viewPath; ?>
@@ -183,6 +201,18 @@ if (!$viewAvailable) {
                     siteMenu.open = false;
                 }
             });
+        }
+
+        const previousPageLink = document.querySelector(".breadcrumb-previous");
+        if (previousPageLink && document.referrer) {
+            try {
+                const previousPage = new URL(document.referrer);
+                if (previousPage.origin === window.location.origin && previousPage.href !== window.location.href) {
+                    previousPageLink.href = previousPage.pathname + previousPage.search + previousPage.hash;
+                }
+            } catch (error) {
+                // Keep the in-app fallback link when the referrer is not a valid URL.
+            }
         }
     </script>
 </body>

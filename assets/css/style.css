@@ -363,6 +363,47 @@ select {
     background: var(--tint);
 }
 
+.site-breadcrumb {
+    position: relative;
+    z-index: 4;
+    padding-block: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.site-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-breadcrumb li + li::before {
+    margin-right: 8px;
+    color: var(--muted);
+    content: "/";
+}
+
+.site-breadcrumb a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-breadcrumb-hero {
+    position: absolute;
+    top: 94px;
+    right: 0;
+    left: 0;
+    color: #fff;
+}
+
+.site-breadcrumb-hero li + li::before {
+    color: rgba(255, 255, 255, .7);
+}
+
 .site-nav-hero .site-menu-links {
     border-color: rgba(255, 255, 255, .22);
     background: rgba(16, 20, 23, .95);
@@ -612,7 +653,7 @@ select {
     top: 14px;
     left: 14px;
     padding: 7px 12px;
-    border-radius: 18px;
+    border-radius: 0;
     background: var(--accent);
     color: var(--bg);
     font-size: 12px;
@@ -715,10 +756,40 @@ select {
     fill: currentColor;
 }
 
-.detail-save-button {
+.detail-action-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.detail-save-button,
+.message-advertiser-button {
     width: 100%;
     justify-content: center;
-    margin-top: 20px;
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 11px;
+}
+
+.message-advertiser-button::after {
+    display: none;
+}
+
+.message-advertiser-button svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.detail-action-row button:disabled {
+    cursor: not-allowed;
+    opacity: .56;
 }
 
 .detail-save-feedback {

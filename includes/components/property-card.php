@@ -94,7 +94,7 @@ $savePayloadJson = json_encode(
     <?php endif ?>
     <div class="card-actions property-card-actions">
         <a class="pill-link property-card-cta" href="<?= ghostEscape(jubaPropertyUrl($property)) ?>">
-            <?= $isHomeCard ? 'Request details' : 'View details' ?>
+            See property
         </a>
         <?php if ($reference !== '' && is_string($savePayloadJson)): ?>
             <button

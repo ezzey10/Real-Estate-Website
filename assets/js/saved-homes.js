@@ -173,7 +173,7 @@
         const details = document.createElement("a");
         details.className = "pill-link property-card-cta";
         details.href = safeDetailsUrl(property);
-        details.textContent = "View details";
+        details.textContent = "See property";
         actions.append(details, createSaveButton(property));
         appendText(actions, "span", "save-help", "");
         article.append(actions);
