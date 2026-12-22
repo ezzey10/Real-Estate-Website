@@ -104,7 +104,7 @@ $activeFilterCount = count($activeFilters);
             <h1>Find a place that fits.</h1>
         </div>
         <p class="listings-heading-copy">
-            Explore homes and rentals across Nigeria. Compare the details,
+            Explore homes and rentals in Warri, Delta State. Compare the details,
             then confirm availability, pricing and ownership before making a decision.
         </p>
     </header>

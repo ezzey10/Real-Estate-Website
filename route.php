@@ -14,7 +14,7 @@ $pages = [
     'listings' => [
         'file' => 'pages/listings.php',
         'title' => 'Properties',
-        'description' => 'Search Juba RE properties across Nigeria by purpose, price and location.',
+        'description' => 'Search Juba RE properties in Warri, Delta State by purpose, price and neighbourhood.',
     ],
     'agents' => [
         'file' => 'pages/agents.php',

@@ -40,7 +40,7 @@ asort($propertyTypes);
                 <span class="hero-title-full">Find the place that fits what’s next.</span>
                 <span class="hero-title-mobile">Find your next place.</span>
             </h1>
-            <p>Search homes to rent or buy in Nigeria.</p>
+            <p>Search homes to rent or buy in Warri, Delta State.</p>
             <a class="hero-link" href="index.php?p=listings">
                 Browse properties <span aria-hidden="true">→</span>
             </a>
