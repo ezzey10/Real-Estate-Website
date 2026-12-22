@@ -1,7 +1,6 @@
 <section class="panorama">
-    <img src="https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&amp;fit=crop&amp;w=1400&amp;q=82"
-         srcset="https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&amp;fit=crop&amp;w=1400&amp;q=82 1400w"
-         alt="A building with balconies in Lagos" fetchpriority="high">
+    <video class="panorama-video" poster="https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" muted playsinline preload="none" aria-hidden="true"></video>
+    <video class="panorama-video" poster="https://images.unsplash.com/photo-1643297551340-19d8ad4f20ad?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" muted playsinline preload="none" aria-hidden="true"></video>
     <div class="wrap">
         <div class="intro">
             <h1>Find your place in Warri</h1>
@@ -10,6 +9,7 @@
         </div>
     </div>
 </section>
+<script src="_inc/static/assets/js/hero-video.js" defer></script>
 <section class="wrap selection" id="explore">
     <div class="split">
         <h2>Available properties</h2>
@@ -38,4 +38,4 @@
         <a class="btn" href="contact">Contact us <?= icon('arrow-up-right') ?></a>
     </div>
 </section>
-<script src="assets/js/history.js" defer></script>
+<script src="_inc/static/assets/js/history.js" defer></script>

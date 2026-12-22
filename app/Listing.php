@@ -41,19 +41,69 @@ final class Listing
     {
         $purpose = $filters['purpose'] ?? '';
         if ($purpose === 'buy') $purpose = 'sale';
-        $limit = (int)($filters['max_rent'] ?? 0);
+        if (!in_array($purpose, ['rent', 'sale'], true)) $purpose = '';
+
+        $query = trim(substr((string)($filters['q'] ?? ''), 0, 120));
+        $area = trim((string)($filters['area'] ?? ''));
+        $type = trim((string)($filters['type'] ?? ''));
+        $minPrice = self::filterNumber($filters['min_price'] ?? null);
+        $maxPrice = self::filterNumber($filters['max_price'] ?? $filters['max_rent'] ?? null);
+        $minBedrooms = self::filterNumber($filters['beds'] ?? null);
+        $sort = $filters['sort'] ?? 'newest';
         $result = [];
+
         foreach (records('listings') as $item) {
             if (!self::visible($item)) continue;
             if ($purpose && $purpose !== $item['purpose']) continue;
-            if (!empty($filters['type']) && $filters['type'] !== $item['type']) continue;
-            if (!empty($filters['area']) && strcasecmp($filters['area'],$item['neighbourhood'])) continue;
-            if (!empty($filters['beds']) && $item['bedrooms'] !== (int)$filters['beds']) continue;
-            $price = $item['rent_naira'] ?? $item['sale_naira'];
-            if ($limit > 0 && $price > $limit) continue;
+            if ($type && strcasecmp($type, $item['type'])) continue;
+            if ($area && stripos($item['neighbourhood'], $area) === false) continue;
+
+            if ($query) {
+                $searchable = implode(' ', [
+                    $item['title'],
+                    $item['slug'],
+                    $item['neighbourhood'],
+                    $item['type'],
+                    $item['id'],
+                ]);
+                if (stripos($searchable, $query) === false) continue;
+            }
+
+            if ($minBedrooms !== null
+                && (!is_numeric($item['bedrooms'] ?? null) || (int)$item['bedrooms'] < $minBedrooms)) {
+                continue;
+            }
+
+            $price = $item['rent_naira'] ?? $item['sale_naira'] ?? null;
+            if ($minPrice !== null && (!is_numeric($price) || $price < $minPrice)) continue;
+            if ($maxPrice !== null && (!is_numeric($price) || $price > $maxPrice)) continue;
             $result[] = $item;
         }
+
+        if (in_array($sort, ['price_asc', 'price_desc'], true)) {
+            $direction = $sort === 'price_asc' ? 1 : -1;
+            usort($result, static function ($left, $right) use ($direction) {
+                $leftPrice = (int)($left['rent_naira'] ?? $left['sale_naira'] ?? 0);
+                $rightPrice = (int)($right['rent_naira'] ?? $right['sale_naira'] ?? 0);
+                $priceOrder = $leftPrice <=> $rightPrice;
+                if ($priceOrder !== 0) return $direction * $priceOrder;
+
+                return strtotime($right['published_at'] ?? '') <=> strtotime($left['published_at'] ?? '');
+            });
+        } else {
+            usort($result, static function ($left, $right) {
+                return strtotime($right['published_at'] ?? '') <=> strtotime($left['published_at'] ?? '');
+            });
+        }
+
         return $result;
+    }
+
+    private static function filterNumber($value): ?int
+    {
+        if (is_int($value) && $value >= 0) return $value;
+        if (!is_string($value) || !ctype_digit($value)) return null;
+        return (int)$value;
     }
 
     public static function advertiser(array $offer): string

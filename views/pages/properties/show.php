@@ -7,4 +7,4 @@
         <?php component('listing-preview',compact('offer','messageUrl')) ?>
     </div>
 </section>
-<script src="assets/js/history.js" defer></script>
+<script src="_inc/static/assets/js/history.js" defer></script>

@@ -8,15 +8,15 @@
     <meta name="description" content="<?= e($description ?: $title) ?>">
     <?php if ($layout !== 'public' || $development): ?><meta name="robots" content="noindex"><?php endif ?>
     <script>try{document.documentElement.classList.toggle('dark',(localStorage.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')}catch{}</script>
-    <link rel="stylesheet" href="assets/css/app.css">
+    <link rel="stylesheet" href="_inc/static/assets/css/app.css">
     <?php if ($development): ?>
         <style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>
         <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <?php endif ?>
-    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="_inc/static/assets/css/site.css">
     <?php if (!empty($site['css'])): ?><link rel="stylesheet" href="<?= url($site['css']) ?>"><?php endif ?>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400&amp;display=swap">
-    <script defer src="assets/js/site.js"></script>
+    <script defer src="_inc/static/assets/js/site.js"></script>
 </head>
 <body class="<?= $layout === 'auth' ? 'account-screen' : '' ?>">
 <?php if ($layout !== 'auth') require ROOT.'/views/partials/header.php' ?>

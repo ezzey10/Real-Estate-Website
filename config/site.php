@@ -1,7 +1,7 @@
 <?php
 return [
     'name' => 'Jubba RE',
-    'css' => '/assets/css/warri.css',
+    'css' => '/_inc/static/assets/css/warri.css',
     'post' => true,
     'menu' => [
         'Properties'=>['All properties'=>'/properties','Rent'=>'/properties?purpose=rent',

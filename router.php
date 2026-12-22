@@ -7,9 +7,11 @@ $path = (string) parse_url(
 );
 
 
-if (strpos($path, '/assets/') === 0) {
-    $assets = realpath(__DIR__.'/public/assets');
-    $file = realpath(__DIR__.'/public'.$path);
+if (strpos($path, '/_inc/static/assets/') === 0) {
+    $assets = realpath(__DIR__.'/public/_inc/static/assets');
+    $file = $assets
+        ? realpath($assets.DIRECTORY_SEPARATOR.substr($path, strlen('/_inc/static/assets/')))
+        : false;
 
     if ($assets && $file && strpos($file, $assets.DIRECTORY_SEPARATOR) === 0 && is_file($file)) {
         return false;

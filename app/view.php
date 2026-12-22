@@ -12,7 +12,7 @@ function url(string $path): string
 
 function icon(string $name): string
 {
-    return '<svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#'.e($name).'"/></svg>';
+    return '<svg class="icon" aria-hidden="true"><use href="_inc/static/assets/images/lucide.svg#'.e($name).'"/></svg>';
 }
 
 function component(string $file, array $data = []): void
