@@ -16,4 +16,5 @@
     </form>
     <p>Saved on this computer only. No email will be sent.</p>
     <p>Planning a visit? Read our <a href="safety">safety tips</a>.</p>
+    <p>See our <a href="<?= url('/privacy') ?>">Privacy Policy</a> and <a href="<?= url('/terms') ?>">Terms and Conditions</a>.</p>
 </section>
