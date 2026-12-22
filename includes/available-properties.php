@@ -148,13 +148,13 @@ function jubaAvailableProperties(): array
             'bedrooms' => 3,
             'bathrooms' => 3,
             'floor_area_sqm' => 155,
-            'image_url' => 'assets/images/listings/warri-apartment-exterior.jpg',
+            'image_url' => 'assets/images/listings/port-harcourt-apartment-exterior.jpg',
             'image_alt' => 'Modern residential apartment building.',
             'images' => [
-                'assets/images/listings/warri-apartment-exterior.jpg',
-                'assets/images/listings/warri-apartment-pool.jpg',
-                'assets/images/listings/warri-apartment-courtyard.jpg',
-                'assets/images/listings/warri-apartment-bedroom.jpg',
+                'assets/images/listings/port-harcourt-apartment-exterior.jpg',
+                'assets/images/listings/port-harcourt-apartment-pool.jpg',
+                'assets/images/listings/port-harcourt-apartment-courtyard.jpg',
+                'assets/images/listings/port-harcourt-apartment-bedroom.jpg',
             ],
             'images_alt' => [
                 'Modern residential apartment building.',

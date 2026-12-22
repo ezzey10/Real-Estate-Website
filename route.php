@@ -130,23 +130,20 @@ if (!$viewAvailable) {
         </details>
     </nav>
 
-    <nav
-        class="site-breadcrumb wrap<?php echo $p === 'home' ? ' site-breadcrumb-hero' : ''; ?>"
-        aria-label="Breadcrumb"
-    >
+    <?php if ($p !== 'home'): ?>
+    <nav class="site-breadcrumb wrap" aria-label="Breadcrumb">
         <ol>
             <li><a href="index.php?p=home">Home</a></li>
-            <?php if ($p !== 'home'): ?>
-                <li>
-                    <a
-                        class="breadcrumb-previous"
-                        href="<?= $p === 'property' ? 'index.php?p=listings' : 'index.php?p=home' ?>"
-                    >Back</a>
-                </li>
-                <li aria-current="page"><?= htmlspecialchars($page['title'], ENT_QUOTES, 'UTF-8') ?></li>
-            <?php endif ?>
+            <li>
+                <a
+                    class="breadcrumb-previous"
+                    href="<?= $p === 'property' ? 'index.php?p=listings' : 'index.php?p=home' ?>"
+                >Back</a>
+            </li>
+            <li aria-current="page"><?= htmlspecialchars($page['title'], ENT_QUOTES, 'UTF-8') ?></li>
         </ol>
     </nav>
+    <?php endif ?>
 
     <main>
         <?php if ($viewAvailable): ?>

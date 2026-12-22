@@ -392,18 +392,6 @@ select {
     text-underline-offset: 3px;
 }
 
-.site-breadcrumb-hero {
-    position: absolute;
-    top: 94px;
-    right: 0;
-    left: 0;
-    color: #fff;
-}
-
-.site-breadcrumb-hero li + li::before {
-    color: rgba(255, 255, 255, .7);
-}
-
 .site-nav-hero .site-menu-links {
     border-color: rgba(255, 255, 255, .22);
     background: rgba(16, 20, 23, .95);
